@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雲のでき方 ならべて・うめて｜中２理科・天気とその変化</title>
+<meta name="description" content="空気のかたまりが上昇してから雲ができるまでの流れ（上昇→膨張→温度が下がる→露点→水滴→雲）を、カードのならべかえと穴うめで何度もくり返して身につける。教科書 p.196〜199「雲のでき方」。">
+<meta property="og:title" content="雲のでき方 ならべて・うめて｜上昇から雲ができるまでをくり返す">
+<meta property="og:description" content="山の斜面・あたためられた地面・前線。きっかけが変わっても、雲ができる流れは同じ。カードをならべる・ことばをうめる、を何度でも。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a9d4f0'/><g fill='%23fff' stroke='%234a6b88' stroke-width='5'><path d='M24 66a14 14 0 0 1 4-27 20 20 0 0 1 38-4 15 15 0 0 1 10 31z'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#f4ece0;      /* 地：生成り（引き継ぎ書 2-2。飽和水蒸気量と露点とそろえる） */
+  --ink:#24293f;
+  --ink-soft:#5f5a52;
+  --vapor:#2f86d6; --vapor-l:#a6d2f5;   /* 水蒸気＝水色の丸＋青い輪（飽和水蒸気量と露点と同じ） */
+  --drop:#1f63c4;                       /* 水滴＝青くぬった丸 */
+  --dew:#d6333b;                        /* 露点＝赤（教科書 図１） */
+  --yama:#e3b33c; --yama-d:#a77f17;
+  --ok:#2e8b57; --ok-l:#dff2e6;
+  --ng:#c8323a; --ng-l:#fde4e6;
+  --slot:#f6f1e8;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; height:100%;}
+body{
+  background:var(--ground); color:var(--ink);
+  font-family:'UD デジタル 教科書体 N-R','UD Digi Kyokasho N-R','Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Yu Gothic UI','Meiryo',sans-serif;
+  font-size:16px; line-height:1.6; word-break:auto-phrase;
+}
+h1,.btn,.tab,.qhead,.streak,.card .no,.slot .no,.lv button{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif;}
+.wrap{max-width:1280px; margin:0 auto; padding:8px 12px; min-height:100%; display:flex; flex-direction:column;}
+
+header{flex:none; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+header h1{font-size:21px; font-weight:900; margin:0; white-space:nowrap;}
+header .sp{flex:1}
+.tabs{display:flex; gap:8px;}
+.tab{border:none; border-radius:12px; padding:7px 16px; font-size:16px; font-weight:900; cursor:pointer; color:var(--ink);
+  background:#e9e0d0; box-shadow:0 4px 0 #c6b89f; transition:transform .08s, box-shadow .08s;}
+.tab:active{transform:translateY(4px); box-shadow:0 0 0 #c6b89f;}
+.tab.on{background:var(--yama); box-shadow:0 4px 0 var(--yama-d); outline:3px solid var(--ink);}
+.streak{font-size:15px; font-weight:700; white-space:nowrap; background:#fff; border-radius:12px; padding:5px 12px;}
+.streak b{font-size:20px; font-weight:900;}
+
+.btn{
+  border:none; border-radius:12px; padding:9px 18px; font-size:16px; font-weight:900; cursor:pointer; white-space:nowrap;
+  background:var(--yama); color:var(--ink); box-shadow:0 4px 0 var(--yama-d); transition:transform .08s, box-shadow .08s;
+}
+.btn:active{transform:translateY(4px); box-shadow:0 0 0 var(--yama-d);}
+.btn.sub{background:#e9e0d0; box-shadow:0 4px 0 #c6b89f;}
+.btn.sub:active{box-shadow:0 0 0 #c6b89f;}
+.btn:disabled{opacity:.4; cursor:default; transform:none;}
+.btn.small{padding:5px 12px; font-size:14px;}
+
+.panel{background:#fff; border-radius:18px; padding:12px 14px;}
+main{flex:1; display:grid; grid-template-columns:clamp(330px, min(calc((var(--vh,100vh) - 160px) / 1.375 + 28px), calc(var(--vw,1vw) * 40)), 520px) minmax(0,1fr); gap:12px; min-height:0;}
+/* 図は画面の高さいっぱいまで大きく（図の縦横比 440:320） */
+.figbox{display:flex; flex-direction:column;}
+.figbox svg{width:100%; height:auto; display:block; border-radius:12px;}
+.figcap{font-size:13.5px; color:var(--ink-soft); margin-top:6px; min-height:2.9em;}
+
+.work{display:flex; flex-direction:column; gap:10px; min-width:0;}
+.qrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.qhead{font-size:14px; font-weight:700; color:var(--ink-soft);}
+.scene{font-size:17px; font-weight:700; white-space:nowrap;}
+.lv{display:flex; gap:6px; align-items:center; font-size:13.5px; color:var(--ink-soft); font-weight:700;}
+.lv button{border:none; border-radius:10px; padding:0 12px; min-height:34px; min-width:48px; font-size:14px; font-weight:700; cursor:pointer; background:#efe7d9; color:var(--ink);}
+.lv button.on{outline:3px solid var(--ink); background:#fff;}
+.lead{font-size:16px; margin:0;}
+
+/* ならべる */
+.slots{display:grid; grid-template-columns:minmax(0,1fr); gap:5px;}   /* 長い文のカードで列が広がらないように */
+.slot{display:flex; align-items:center; gap:10px; height:49px; border-radius:12px; background:var(--slot); padding:5px 10px; cursor:pointer; border:3px solid transparent;}
+.slot .no{flex:none; width:28px; height:28px; border-radius:50%; background:#e3d8c5; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px;}
+.slot .tx{flex:1 1 auto; min-width:0; font-size:15px; line-height:1.35;}   /* ○×の印はいつも右はし（文の長さで動かない） */
+.slot.start{background:#e2ecfa; cursor:default;}
+.slot.start .no{background:var(--drop); color:#fff;}
+.slot.filled{background:#fff3d6;}
+.slot.ok{background:var(--ok-l); border-color:var(--ok);}
+.slot.ng{background:var(--ng-l); border-color:var(--ng);}
+.slot.lit{outline:3px solid var(--ink);}
+.slot .mark{margin-left:auto; flex:none; width:26px; height:26px;}
+
+.board{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px; align-items:start;}
+.pool{display:grid; grid-template-columns:1fr; gap:5px; grid-template-rows:repeat(7,49px);}   /* ５まいでも７まい分の場所を取る（欄が動かない） */
+.card{border:none; text-align:left; padding:4px 12px; font-size:15px; line-height:1.35; height:45px; font-family:inherit; color:var(--ink); cursor:pointer;
+  border-radius:12px; background:#fff3d6; box-shadow:0 4px 0 #e0c98f; transition:transform .08s, box-shadow .08s;}
+.card:active{transform:translateY(4px); box-shadow:0 0 0 #e0c98f;}
+.card.gone{visibility:hidden;}
+
+/* うめる */
+.sent{font-size:18px; line-height:2.5; background:var(--slot); border-radius:12px; padding:10px 14px;}
+.blank{display:inline-block; min-width:4.2em; min-height:34px; text-align:center; border:none; border-radius:10px; padding:0 8px; margin:0 2px; line-height:1.9;
+  font-size:18px; font-weight:700; font-family:inherit; cursor:pointer; background:#fff; color:var(--ink); box-shadow:inset 0 -3px 0 #d3c6b0; vertical-align:baseline;}
+.blank.empty{color:#7a6a4f;}
+.blank.sel{outline:3px solid var(--ink);}
+.blank.ok{background:var(--ok-l); box-shadow:inset 0 -3px 0 var(--ok); color:var(--ok);}
+.blank.ng{background:var(--ng-l); box-shadow:inset 0 -3px 0 var(--ng); color:var(--ng);}
+.choicebar{display:flex; align-items:center; gap:10px; min-height:52px; flex-wrap:wrap;}
+.choicebar .hint{font-size:14px; color:var(--ink-soft);}
+.opt{border:none; border-radius:12px; padding:8px 20px; font-size:18px; font-weight:700; font-family:inherit; cursor:pointer; color:var(--ink);
+  background:#f3ecdf; box-shadow:0 4px 0 #d3c6b0; transition:transform .08s, box-shadow .08s;}
+.opt:active{transform:translateY(4px); box-shadow:0 0 0 #d3c6b0;}
+
+/* ひとこと（高さ固定：文が変わっても下の欄が動かない） */
+.say{flex:none; height:4.4em; overflow:auto; border-radius:12px; padding:8px 12px; font-size:15.5px; line-height:1.55; background:#f6f1e8;}
+.say:empty{background:transparent;}
+/* 理由の文がいちばん長くても入る高さ（幅ごとに測った行数：ふつう＝３行、560px以下＝４行） */
+.say{height:calc(3*1.55em + 16px);}
+@media(max-width:1000px){ .figcap{min-height:5em;} }   /* 正解のあとの図の下の文（３〜４行）が入る高さをはじめからとる */
+@media(max-width:1260px){ .say{height:calc(4*1.55em + 16px);} .scene{white-space:normal; line-height:1.45; min-height:2.9em;} }   /* 図を大きくして右がせまくなる分、説明は４行・見出しは２行分とる */
+@media(max-width:700px){ .say{height:calc(4*1.55em + 16px);} }
+@media(max-width:1200px){ .tabs{gap:6px;} .tab{padding:7px 11px; font-size:15px;} }   /* タブが３つになっても見出しの行がふえないように */   /* 文のおわりで改行するので、幅がせまいと行がふえる */
+@media(max-width:560px){ .say{height:calc(5*1.55em + 16px);} .scene{line-height:1.45; min-height:2.9em;} }   /* 「ウ」だけ２行になっても下の欄が動かないよう、見出しは２行分とる */
+/* タイムアタック */
+.htime{align-self:flex-start; justify-self:start; display:flex; align-items:baseline; gap:6px; background:#f6f1e8; border-radius:12px; padding:4px 14px; white-space:nowrap;}
+.htime .hlab{font-size:14px; font-weight:700; color:var(--ink-soft);}
+.htime #h-time{font-size:28px; font-weight:900; display:inline-block; min-width:4.2em; text-align:right; font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;}
+.htime .hbest{font-size:14px; font-weight:700; margin-left:10px;}
+.htime #h-best{display:inline-block; min-width:5em; text-align:left;}   /* 「－」が「９９．９秒」になっても、タイムの数字が横にずれないように */
+.hplay{display:grid; grid-template-columns:minmax(0,240px) minmax(0,240px) minmax(220px,1fr); gap:24px; align-items:end;}   /* 枠｜ことば｜タイムと結果。横の空きを残さない */
+.hside{align-self:stretch; display:flex; flex-direction:column; gap:12px; min-width:0;}
+.hside .say{flex:none;}
+.hside .actions{margin-top:auto;}   /* もう１回は下（①の段）にそろえる */
+.hside .htime{align-self:stretch; flex-wrap:wrap; row-gap:2px;} .hside .htime .hbest{flex-basis:100%; margin-left:0;}   /* ベストは２行目。列からはみ出さない */
+@media(max-width:700px){ .hplay{grid-template-columns:repeat(2,minmax(0,1fr));} .hside{display:contents;} .hside .htime{grid-row:1; grid-column:1/-1;} .hside .say{grid-column:1/-1; flex:none; height:calc(4*1.55em + 16px);} .hside .actions{grid-column:1/-1;} }
+.hslots{display:flex; flex-direction:column-reverse; gap:24px;}   /* ①が下、④が上。空気が上がっていく向きにつむ */
+.hslot{position:relative; height:64px; border-radius:14px; background:var(--slot); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; border:3px solid transparent;}
+.hslot .no{position:absolute; left:8px; top:6px; font-size:13px; font-weight:900; color:var(--ink-soft); font-family:'Zen Maru Gothic',sans-serif;}
+.hslot.filled{background:var(--ok-l); border-color:var(--ok);}
+.hslot + .hslot::before{content:'↑'; position:absolute; left:50%; bottom:-24px; transform:translateX(-50%); font-size:18px; line-height:21px; font-weight:900; color:var(--ink-soft);}
+.hwords{display:grid; grid-template-columns:minmax(0,1fr); gap:24px;}   /* 左の枠と行をそろえる */
+.hword{border:none; height:64px; border-radius:14px; font-size:24px; font-weight:900; font-family:inherit; color:var(--ink); cursor:pointer;
+  background:#fff3d6; box-shadow:0 5px 0 #e0c98f; transition:transform .08s, box-shadow .08s;}
+.hword:active{transform:translateY(5px); box-shadow:0 0 0 #e0c98f;}
+.hword.used{visibility:hidden;}
+.hword.ng{background:var(--ng-l); box-shadow:0 5px 0 var(--ng); animation:hshake .25s;}
+@keyframes hshake{0%,100%{translate:0} 25%{translate:-5px} 75%{translate:5px}}
+@media(max-width:560px){ .hplay{gap:14px; grid-template-columns:repeat(2,minmax(0,1fr));} .hslot{font-size:20px; height:58px;} .hword{font-size:22px; height:58px;} .htime{padding:4px 10px; gap:4px;} .htime #h-time{font-size:24px; min-width:3.4em;} .htime .hbest{margin-left:6px;} }
+@media(min-width:1001px){   /* ２列のときは、枠とことばをパネルの下まで伸ばす（下の空きを残さない） */
+  #s-hay{flex:1; min-height:0;} #s-hay .hplay{flex:1; align-items:stretch; min-height:0;}
+  .hslots,.hwords{display:flex; gap:30px;} .hslots{flex-direction:column-reverse;} .hwords{flex-direction:column;}
+  .hslot,.hword{flex:1 1 0; height:auto; min-height:84px; max-height:130px; font-size:30px;}
+  .hslot + .hslot::before{bottom:-30px; line-height:30px; font-size:22px;} }
+.say.ok{background:var(--ok-l);} .say.ng{background:var(--ng-l);}
+.say b{font-weight:900;}
+.w{white-space:nowrap;}
+.actions{display:flex; gap:10px; flex-wrap:wrap;}
+
+.screen{display:none;} .screen.on{display:flex;}
+
+.toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 18px; border-radius:14px; font-weight:700; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20;}
+.toast.show{opacity:1;}
+
+@media(max-width:1000px){   /* 1000px以下の２列では「ウ」の見出しが入りきらないので、ここから１列にする */
+  main{grid-template-columns:1fr; align-content:start;}   /* 画面の余りを図の枠に配らない（問題ごとに枠が伸び縮みして下が動くのを防ぐ） */
+  .board{grid-template-columns:1fr;} .pool{grid-template-rows:none; grid-auto-rows:49px;}
+  .figbox svg{max-width:260px; margin:0 auto;}
+  .scene{white-space:normal;}
+  .qrow{flex-direction:column; align-items:flex-start;}   /* 見出しの横にレベルを置くと「ウ」だけ折り返して欄が動くので、１列では縦にならべる */
+  .pool{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>雲のでき方 ならべて・うめて</h1>
+  <div class="tabs">
+    <button class="tab on" id="tab-narabe" onclick="setMode('narabe')">ならべる</button>
+    <button class="tab" id="tab-ume" onclick="setMode('ume')">うめる</button>
+    <button class="tab" id="tab-hay" onclick="setMode('hay')">タイムアタック</button>
+  </div>
+  <span class="sp"></span>
+  <span class="streak">つづけて正解 <b id="streak">０</b> 回<span id="best"></span></span>
+  <button class="btn sub small" id="soundBtn" onclick="toggleSound()">音 あり</button>
+</header>
+
+<main>
+  <section class="panel figbox">
+    <svg id="fig" viewBox="0 0 320 440" aria-label="空気のかたまりが上昇して雲ができるようす"></svg>
+    <div class="figcap" id="figcap"></div>
+  </section>
+
+  <section class="panel work">
+    <!-- ならべる -->
+    <div class="screen on" id="s-narabe" style="flex-direction:column; gap:10px;">
+      <div class="qrow">
+        <div style="flex:1; min-width:240px;">
+          <div class="qhead">上昇のきっかけ</div>
+          <div class="scene" id="n-scene"></div>
+        </div>
+        <div class="lv">カード
+          <button id="nlv-0" onclick="setNLv(0)">５まい</button>
+          <button id="nlv-1" onclick="setNLv(1)">７まい</button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="slots" id="slots"></div>
+        <div class="pool" id="pool"></div>
+      </div>
+      <div class="say" id="n-say"></div>
+      <div class="actions">
+        <button class="btn" id="n-check" onclick="checkNarabe()">答え合わせ</button>
+        <button class="btn sub" id="n-back" onclick="backWrong()">×のカードをもどす</button>
+        <button class="btn sub" id="n-again" onclick="retryNarabe()">もう１回</button>
+        <button class="btn sub" id="n-next" onclick="newNarabe()">つぎの問題</button>
+      </div>
+    </div>
+
+    <!-- うめる -->
+    <div class="screen" id="s-ume" style="flex-direction:column; gap:10px;">
+      <div class="qrow">
+        <div style="flex:1; min-width:240px;">
+          <div class="qhead">上昇のきっかけ</div>
+          <div class="scene" id="u-scene"></div>
+        </div>
+        <div class="lv">あな
+          <button id="ulv-0" onclick="setULv(0)">３つ</button>
+          <button id="ulv-1" onclick="setULv(1)">６つ</button>
+          <button id="ulv-2" onclick="setULv(2)">ぜんぶ</button>
+        </div>
+      </div>
+      <div class="sent" id="sent"></div>
+      <div class="choicebar" id="choicebar"></div>
+      <div class="say" id="u-say"></div>
+      <div class="actions">
+        <button class="btn" id="u-check" onclick="checkUme()">答え合わせ</button>
+        <button class="btn sub" id="u-again" onclick="retryUme()">もう１回</button>
+        <button class="btn sub" id="u-next" onclick="newUme()">つぎの問題</button>
+      </div>
+    </div>
+
+    <!-- タイムアタック -->
+    <div class="screen" id="s-hay" style="flex-direction:column; gap:10px;">
+      <div class="qrow">
+        <div style="flex:1; min-width:240px;">
+          <div class="qhead">上昇のきっかけ</div>
+          <div class="scene" id="h-scene"></div>
+        </div>
+      </div>
+      <div class="hplay">
+        <div class="hslots" id="h-slots"></div>
+        <div class="hwords" id="h-words"></div>
+        <div class="hside">
+          <div class="htime"><span class="hlab">タイム</span><b id="h-time">０．０</b><span class="hlab">秒</span>
+            <span class="hbest">ベスト <b id="h-best">－</b></span></div>
+          <div class="say" id="h-say"></div>
+          <div class="actions">
+            <button class="btn" id="h-again" onclick="newHay()">もう１回</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const APP_KEY='kumo_dekikata';
+const Z=n=>String(n).replace(/[0-9]/g,d=>String.fromCharCode(d.charCodeAt(0)+0xFEE0));
+
+/* ── 教科書 p.198 図２「上昇気流のでき方の例（ア〜ウ）」 ── */
+const SCENES=[
+  {id:'a', name:'ア　空気が、山の斜面にぶつかる',
+   start:'空気が山の斜面にぶつかって、上昇する',
+   umeStart:['空気が山の斜面にぶつかって、空気のかたまりが',{k:'up'},'する。'],
+   xs:[72,115,150,182,202,212], ys:[350,305,250,190,178,165]},
+  {id:'i', name:'イ　太陽の光で、地面があたためられる',
+   start:'地面にあたためられた空気が上昇する',
+   umeStart:['太陽の光で地面があたためられ、その地面にあたためられた空気のかたまりが',{k:'up'},'する。'],
+   xs:[165,165,165,165,165,165], ys:[362,305,250,190,178,165]},
+  {id:'u', name:'ウ　あたたかい空気が、冷たい空気の上にはい上がる',
+   start:'あたたかい空気が冷たい空気の上にはい上がり、上昇する',
+   umeStart:['あたたかい空気が冷たい空気の上にはい上がって、空気のかたまりが',{k:'up'},'する。'],
+   xs:[110,140,170,195,207,212], ys:[330,305,250,190,178,165]},
+];
+
+/* ── ならべるカード（教科書 p.198 本文・図１・図３） ── */
+const STEPS=[
+  {t:'上空は気圧が低いので、空気のかたまりが膨張する', why:'上空ほど気圧が低い。まわりからおす力が小さいので、空気のかたまりは<b>膨張</b>する（ふくらむ）。'},
+  {t:'膨張した空気のかたまりの温度が下がる', why:'空気は膨張すると<b>温度が下がる</b>。実験でも、気圧を下げるとふくろがふくらみ、中の温度が下がった。'},
+  {t:'空気のかたまりの温度が露点まで下がる', why:'温度が下がりつづけると、やがて<b>露点</b>に達する。'},
+  {t:'ふくみきれなくなった水蒸気が水滴になる', why:'露点まで下がると、ふくみきれなくなった<b>水蒸気が水滴</b>になって出てくる（０℃以下では氷の粒）。'},
+  {t:'水滴や氷の粒が集まって、雲ができる', why:'こうしてできた水滴や氷の粒が集まった<span class="w">ものが<b>雲</b>。</span>'},
+];
+const DECOYS=[
+  {t:'上空は気圧が高いので、空気のかたまりがおし縮められる', why:'上空ほど気圧は<b>低い</b>（上にある空気が少ない）。だから空気のかたまりは縮まずに<b>膨張</b>する。'},
+  {t:'空気のかたまりが収縮して、温度が上がる', why:'上昇した空気のかたまりは<b>膨張</b>して、温度が<b>下がる</b>。収縮して温度が上がるのは逆の流れ。'},
+  {t:'水滴が蒸発して、水蒸気になる', why:'雲ができるときは逆。温度が下がって、<b>水蒸気が水滴</b>になる。'},
+  {t:'空気のかたまりの温度が上がり、水蒸気がふえる', why:'上昇すると温度は<b>下がる</b>。水蒸気の量が変わるのではなく、ふくみきれなくなった分が水滴になる。'},
+];
+const STAGE_LABEL=['上昇','膨張','温度が下がる','露点','水滴ができる','雲'];
+
+/* ── うめる文（教科書 p.198 本文） ── */
+const BL={
+  up:   {a:'上昇', opts:['上昇','下降'], why:'雲のもとは、空気のかたまりが<b>上昇</b>すること。'},
+  low:  {a:'低い', opts:['低い','高い'], why:'上空ほど気圧は<b>低い</b>（上にある空気が少ない）。'},
+  bocho:{a:'膨張', opts:['膨張','収縮'], why:'まわりの気圧が低いので、空気のかたまりは<b>膨張</b>する。'},
+  down: {a:'下がる', opts:['下がる','上がる'], why:'空気は膨張すると温度が<b>下がる</b>。'},
+  dew:  {a:'露点', opts:['露点','０℃'], why:'水蒸気が水滴になりはじめる温度が<b>露点</b>。０℃は氷になる目安。'},
+  vap:  {a:'水蒸気', opts:['水蒸気','水滴'], why:'ふくみきれなくなるのは、空気中の<b>水蒸気</b>。'},
+  drop: {a:'水滴', opts:['水滴','水蒸気'], why:'ふくみきれなくなった水蒸気は<b>水滴</b>になって出てくる。'},
+  ice:  {a:'氷の粒', opts:['氷の粒','水蒸気'], why:'温度が０℃以下になると、<b>氷の粒</b>になることもある。'},
+  cloud:{a:'雲', opts:['雲','雨'], why:'水滴や氷の粒が集まった<span class="w">ものが<b>雲</b>。</span>大きく育って落ちてきたものが<span class="w">雨や雪</span>。'},
+};
+const UME_REST=['上空は気圧が',{k:'low'},'ため、空気のかたまりは',{k:'bocho'},'し、温度が',{k:'down'},'。温度が',{k:'dew'},'まで下がると、空気中にふくみきれなくなった',{k:'vap'},'が',{k:'drop'},'になる。温度が０℃以下になると',{k:'ice'},'になることもある。こうしてできた水滴や氷の粒が集まって',{k:'cloud'},'ができる。'];
+const ULV_N=[3,6,99];
+
+/* ── 共通 ── */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let toastT; function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800);}
+let AC=null, soundOn=true; try{soundOn=localStorage.getItem(APP_KEY+'_sound')!=='off';}catch(e){}
+function ensureAudio(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}} if(AC&&AC.state==='suspended')AC.resume(); }
+function tone(f,d,type,v,dl){ if(!AC||!soundOn)return; const t0=AC.currentTime+(dl||0); const o=AC.createOscillator(),g=AC.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(v||.14,t0+.012); g.gain.exponentialRampToValueAtTime(.0001,t0+d); o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+d+.02); }
+function sfx(n){ ensureAudio(); if(n==='click')tone(660,.07,'triangle',.09); if(n==='ok'){tone(784,.12,'sine',.14);tone(1047,.18,'sine',.12,.1);} if(n==='ng')tone(196,.22,'sawtooth',.07); if(n==='step')tone(520,.1,'sine',.1); if(n==='clear')[523,659,784,1047].forEach((f,i)=>tone(f,.22,'sine',.13,i*.09)); }
+function toggleSound(){ soundOn=!soundOn; try{localStorage.setItem(APP_KEY+'_sound',soundOn?'on':'off');}catch(e){} document.getElementById('soundBtn').textContent=soundOn?'音 あり':'音 なし'; if(soundOn)sfx('click'); }
+function loadP(){ try{return JSON.parse(localStorage.getItem(APP_KEY+'_prog')||'{}');}catch(e){return {};} }
+function saveP(p){ try{localStorage.setItem(APP_KEY+'_prog',JSON.stringify(p));}catch(e){} }
+
+let mode='narabe';
+const streak={narabe:0, ume:0, hay:0};
+function renderStreak(){
+  document.getElementById('streak').textContent=Z(streak[mode]);
+  const b=(loadP().best||{})[mode]||0;
+  document.getElementById('best').textContent=b?'（さいこう '+Z(b)+'）':'';
+}
+function addStreak(ok){
+  if(ok){ streak[mode]++; const p=loadP(); p.best=p.best||{}; if(streak[mode]>(p.best[mode]||0)){p.best[mode]=streak[mode];} p.clear=(p.clear||0)+1; saveP(p); }
+  else streak[mode]=0;
+  renderStreak();
+}
+function setMode(m){
+  ensureAudio(); sfx('click');
+  if(anim){ cancelAnimationFrame(anim); anim=null; const e=animEnd; animEnd=null; if(e) e(); }   // 前のモードのアニメを止めて、おわりの状態にしておく
+  mode=m;
+  ['narabe','ume','hay'].forEach(k=>{ document.getElementById('tab-'+k).classList.toggle('on',m===k); document.getElementById('s-'+k).classList.toggle('on',m===k); });
+  const p=loadP(); p.mode=m; saveP(p);
+  const ST={narabe:N, ume:U, hay:H}[m];
+  if(m==='hay' && !H.done) drawFig(H.scene,HAY_S[H.k-1]||0,H.k>0,0);
+  else if(ST.done) drawFig(ST.scene,5,true,5); else drawFig(ST.scene,0,false,0);   // 正解ずみなら雲までの絵のまま
+  setCap(ST.done);
+  if(m==='ume') fixSentHeight();
+  renderStreak();
+}
+
+/* ══ 図（空気のかたまりが上がっていく） ══ */
+const SVGNS='http://www.w3.org/2000/svg';
+const VDOTS=[[-.45,-.35],[.1,-.55],[.5,-.2],[-.15,.05],[.35,.35],[-.5,.3],[.05,.55]];
+let anim=null;
+function el(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function drawScene(g,sc){
+  el('rect',{x:0,y:0,width:320,height:440,fill:'#a9d4f0'},g);   // 空
+  el('text',{x:10,y:26,'font-size':15,fill:'#24293f','font-weight':700},g).textContent='上空';
+  if(sc.id==='a'){
+    el('rect',{x:0,y:400,width:320,height:40,fill:'#7cae5b'},g);
+    el('polygon',{points:'20,400 250,300 320,330 320,400',fill:'#5f9446'},g);
+    arrow(g,20,385,58,385,'#24293f');  // 風
+    el('text',{x:16,y:374,'font-size':15,fill:'#24293f','font-weight':700},g).textContent='風';
+  }else if(sc.id==='i'){
+    el('rect',{x:0,y:400,width:320,height:40,fill:'#b98a55'},g);
+    el('circle',{cx:270,cy:62,r:24,fill:'#f2c744'},g);
+    [[250,90,215,380],[272,92,250,380],[292,88,290,380]].forEach(a=>el('line',{x1:a[0],y1:a[1],x2:a[2],y2:a[3],stroke:'#f2c744','stroke-width':3,'stroke-dasharray':'8 7'},g));
+    [130,165,200].forEach(x=>el('path',{d:`M${x} 398 q6 -8 0 -16 q-6 -8 0 -16`,fill:'none',stroke:'#e8833a','stroke-width':3,'stroke-linecap':'round'},g));
+  }else{
+    el('rect',{x:0,y:400,width:320,height:40,fill:'#7cae5b'},g);
+    el('polygon',{points:'40,400 320,250 320,400',fill:'#6f9fdc'},g);
+    el('text',{x:236,y:372,'font-size':15,fill:'#fff','font-weight':700},g).textContent='冷たい空気';
+    arrow(g,14,394,72,364,'#d9572b');
+    const wt=el('text',{x:4,y:338,'font-size':15,fill:'#b8401a','font-weight':700},g);
+    el('tspan',{x:4,dy:0},wt).textContent='あたたかい'; el('tspan',{x:4,dy:18},wt).textContent='空気';
+  }
+  el('text',{x:310,y:426,'font-size':15,fill:'#fff','font-weight':700,'text-anchor':'end'},g).textContent='地上';
+}
+function arrow(g,x1,y1,x2,y2,c){
+  el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':4,'stroke-linecap':'round'},g);
+  const a=Math.atan2(y2-y1,x2-x1),L=10;
+  el('polygon',{points:`${x2},${y2} ${x2-L*Math.cos(a-.5)},${y2-L*Math.sin(a-.5)} ${x2-L*Math.cos(a+.5)},${y2-L*Math.sin(a+.5)}`,fill:c},g);
+}
+const RS=[26,34,37,39,40,40];
+function parcelAt(sc,s){ // s: 0..5（小数可）
+  const i=Math.min(4,Math.floor(s)), f=s-i, j=Math.min(5,i+1);
+  const lerp=(a,b)=>a+(b-a)*f;
+  return {x:lerp(sc.xs[i],sc.xs[j]), y:lerp(sc.ys[i],sc.ys[j]), r:lerp(RS[i],RS[j])};
+}
+function drawFig(scIdx,s,showPath,maxShown){
+  const svg=document.getElementById('fig'); svg.innerHTML='';
+  const sc=SCENES[scIdx]; const g=el('g',{},svg);
+  drawScene(g,sc);
+  if(s>=2.6||maxShown>=3){ // 雲のできる高さ
+    el('line',{x1:0,y1:190,x2:320,y2:190,stroke:'#d6333b','stroke-width':3,'stroke-dasharray':'9 6'},g);
+    el('text',{x:6,y:211,'font-size':15,fill:'#a3222a','font-weight':700},g).textContent='雲のできる高さ';
+  }
+  // 通ってきた道（うすく）
+  if(showPath||maxShown>0){
+    const hi=Math.max(s,maxShown);
+    for(let k=0;k<=Math.min(4,Math.floor(hi));k++){ if(k>=Math.floor(s)) break;
+      const p=parcelAt(sc,k); el('circle',{cx:p.x,cy:p.y,r:p.r,fill:'#ffffff','fill-opacity':.28},g); }
+  }
+  const p=parcelAt(sc,s);
+  const cloudness=Math.max(0,Math.min(1,s-4));
+  if(cloudness>0){ // 雲（白いベタ＋濃い線：明るい空と色が近いので線を足す）
+    const cx=p.x, cy=p.y, k=.6+.4*cloudness;
+    const cg=el('g',{transform:`translate(${cx} ${cy}) scale(${k})`},g);
+    const path='M-70 22 a26 26 0 0 1 8 -50 a34 34 0 0 1 62 -12 a30 30 0 0 1 52 18 a24 24 0 0 1 18 44 z';
+    el('path',{d:path,fill:'#ffffff',stroke:'#4a6b88','stroke-width':3,'stroke-linejoin':'round'},cg);
+    [[-48,0],[-22,-16],[6,-24],[30,-6],[52,8],[-30,12],[14,10],[-6,-4],[38,-22]].forEach(d=>el('circle',{cx:d[0],cy:d[1],r:4.2,fill:'#1f63c4'},cg));
+  }
+  if(cloudness<1){
+    const pg=el('g',{opacity:1-cloudness},g);
+    el('circle',{cx:p.x,cy:p.y,r:p.r,fill:'#eef6fd',stroke:'#24293f','stroke-width':2.5,'stroke-dasharray':'6 5'},pg);
+    const wet=s>=3.5;
+    VDOTS.forEach(d=>{
+      const cx=p.x+d[0]*p.r*.85, cy=p.y+d[1]*p.r*.85;
+      if(wet) el('circle',{cx,cy,r:4.6,fill:'#1f63c4'},pg);
+      else el('circle',{cx,cy,r:5.4,fill:'#a6d2f5',stroke:'#2f86d6','stroke-width':2},pg);
+    });
+  }
+  // 段階の札（アニメ中・後）
+  if(s>0||maxShown>0){
+    const st=Math.round(s); const lab=STAGE_LABEL[st];
+    const w=lab.length*16+16;   // 札は、かたまり（雲）の真上に置く。左右は図の中に収める
+    const x0=Math.max(4,Math.min(316-w,p.x-w/2)), yy=st===5?p.y-92:p.y-p.r-38;
+    el('rect',{x:x0,y:yy,width:w,height:30,rx:9,fill:'#24293f'},g);
+    el('text',{x:x0+w/2,y:yy+21,'font-size':16,fill:'#fff','font-weight':700,'text-anchor':'middle'},g).textContent=lab;
+  }
+}
+function setCap(done){
+  document.getElementById('figcap').innerHTML = done
+    ? '空気のかたまりは、上昇 → 膨張 → <span class="w">温度が下がる</span> → 露点 → <span class="w">水滴 → 雲。</span><b>きっかけがちがっても、<span class="w">この流れは同じ。</span></b>'
+    : '';
+  phrasify(document.getElementById('figcap'));
+}
+let animEnd=null;   // 動いているアニメの「おわりの処理」（とちゅうでモードを切りかえたときに、すぐ終わらせる）
+function playRise(scIdx,onStep,onEnd){
+  if(anim) cancelAnimationFrame(anim);
+  animEnd=onEnd;
+  const T=900; let t0=null, last=-1;
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function f(ts){
+    if(t0===null)t0=ts;
+    let s=Math.min(5,(ts-t0)/T);
+    if(reduce) s=5;
+    const st=Math.floor(s+0.0001);
+    if(st!==last){ last=st; if(onStep)onStep(st); }
+    drawFig(scIdx,s,true,0);
+    if(s<5) anim=requestAnimationFrame(f); else { anim=null; animEnd=null; drawFig(scIdx,5,true,5); if(onEnd)onEnd(); }
+  }
+  anim=requestAnimationFrame(f);
+}
+
+/* ══ ならべる ══ */
+const N={scene:0, lv:0, pool:[], slots:[], checked:false, done:false};
+function setNLv(v){ sfx('click'); N.lv=v; const p=loadP(); p.nlv=v; saveP(p); newNarabe(); }
+function newNarabe(keepScene){
+  if(anim){cancelAnimationFrame(anim);anim=null;}
+  let sc; do{ sc=Math.floor(Math.random()*3); }while(SCENES.length>1 && sc===N.scene && !keepScene && Math.random()<.7);
+  N.scene=sc;
+  let cards=STEPS.map((s,i)=>({...s,ans:i}));
+  if(N.lv===1) cards=cards.concat(shuffle(DECOYS).slice(0,2).map(d=>({...d,ans:-1})));
+  do{ N.pool=shuffle(cards); }while(N.pool.filter(c=>c.ans>=0).every((c,i,a)=>i===0||a[i-1].ans<c.ans));
+  N.pool.forEach((c,i)=>c.pi=i);
+  N.slots=[null,null,null,null,null]; N.checked=false; N.done=false; N.res=null;
+  [0,1].forEach(i=>document.getElementById('nlv-'+i).classList.toggle('on',i===N.lv));
+  document.getElementById('n-scene').textContent=SCENES[sc].name; phrasify(document.getElementById('n-scene'));
+  say('n-say','','');
+  drawFig(sc,0,false,0); setCap(false);
+  renderNarabe();
+}
+function renderNarabe(){
+  const sl=document.getElementById('slots'); sl.innerHTML='';
+  const st=document.createElement('div'); st.className='slot start';
+  st.innerHTML=`<span class="no">０</span><span class="tx">${SCENES[N.scene].start}</span>`; sl.appendChild(st);
+  N.slots.forEach((c,i)=>{
+    const d=document.createElement('div'); d.className='slot'+(c?' filled':''); d.id='slot-'+i;
+    if(N.res){ if(N.res[i]===true)d.classList.add('ok'); else if(N.res[i]===false)d.classList.add('ng'); }
+    d.innerHTML=`<span class="no">${'①②③④⑤'[i]}</span><span class="tx">${c?c.t:''}</span>`;
+    if(N.res&&N.res[i]!==null&&N.res[i]!==undefined) d.insertAdjacentHTML('beforeend',markSvg(N.res[i]));
+    d.onclick=()=>{ if(!c||N.done)return; if(N.res&&N.res[i]===true)return; sfx('click'); N.slots[i]=null; if(N.res)N.res[i]=null; renderNarabe(); };
+    sl.appendChild(d);
+  });
+  const pl=document.getElementById('pool'); pl.innerHTML='';
+  N.pool.forEach(c=>{
+    const b=document.createElement('button'); b.className='card'; b.textContent=c.t;
+    if(N.slots.includes(c)) b.classList.add('gone');
+    b.onclick=()=>placeCard(c);
+    pl.appendChild(b);
+  });
+  phrasify(sl); phrasify(pl);
+  const full=N.slots.every(Boolean);
+  document.getElementById('n-check').disabled=!full||N.done;
+  document.getElementById('n-back').disabled=!(N.res&&N.res.some(r=>r===false))||N.done;
+}
+function markSvg(ok){
+  return ok? '<svg class="mark" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#2e8b57" stroke-width="3.5"/></svg>'
+           : '<svg class="mark" viewBox="0 0 26 26"><path d="M6 6 L20 20 M20 6 L6 20" stroke="#c8323a" stroke-width="3.5" stroke-linecap="round"/></svg>';
+}
+function placeCard(c){
+  if(N.done||N.slots.includes(c))return;
+  const i=N.slots.indexOf(null); if(i<0){toast('入れる場所がない。入れたカードをおすと、もどせる');return;}
+  ensureAudio(); sfx('click'); N.slots[i]=c; if(N.res)N.res[i]=null; renderNarabe();
+}
+function checkNarabe(){
+  if(!N.slots.every(Boolean)||N.done)return;
+  N.res=N.slots.map((c,i)=>c.ans===i);
+  const firstNg=N.res.indexOf(false);
+  if(firstNg<0){
+    N.done=true; renderNarabe(); sfx('clear');
+    if(!N.checked) addStreak(true);
+    say('n-say','ok','<b>正解！</b> 空気のかたまりが動いて雲になるのを見よう。');
+    playRise(N.scene, st=>{
+      document.querySelectorAll('.slot').forEach((d,k)=>d.classList.toggle('lit',k===st)); if(st>0)sfx('step');
+    }, ()=>{
+      document.querySelectorAll('.slot').forEach(d=>d.classList.remove('lit'));
+      setCap(true);
+      say('n-say','ok','<b>正解！</b> 上昇 → 膨張 → <span class="w">温度が下がる</span> → 露点 → <span class="w">水滴 → 雲。</span><span class="w">「つぎの問題」で、</span>ちがうきっかけでもやってみよう。');
+    });
+    document.getElementById('n-check').disabled=true;
+    return;
+  }
+  if(!N.checked) addStreak(false);
+  N.checked=true; sfx('ng'); renderNarabe();
+  const c=N.slots[firstNg];
+  const ngN=N.res.filter(r=>!r).length;
+  const why = c.ans<0 ? c.why : STEPS[firstNg].why;
+  say('n-say','ng',`<b>${'①②③④⑤'[firstNg]}がちがう（×が${Z(ngN)}つ）。</b>${why}`);
+}
+/* もう１回：同じきっかけ・同じカードで、ならびを混ぜなおしてやり直す */
+function retryNarabe(){
+  if(anim){cancelAnimationFrame(anim);anim=null;}
+  ensureAudio(); sfx('click');
+  do{ N.pool=shuffle(N.pool); }while(N.pool.filter(c=>c.ans>=0).every((c,i,a)=>i===0||a[i-1].ans<c.ans));
+  N.slots=[null,null,null,null,null]; N.checked=false; N.done=false; N.res=null;
+  say('n-say','','');
+  drawFig(N.scene,0,false,0); setCap(false);
+  renderNarabe();
+}
+function backWrong(){
+  if(!N.res)return; sfx('click');
+  N.slots=N.slots.map((c,i)=>N.res[i]?c:null); N.res=N.res.map(r=>r?true:null); renderNarabe();
+  say('n-say','','');
+}
+
+/* ══ うめる ══ */
+const U={scene:0, lv:0, parts:[], fill:{}, sel:null, res:null, checked:false, done:false};
+function setULv(v){ sfx('click'); U.lv=v; const p=loadP(); p.ulv=v; saveP(p); newUme(); }
+function newUme(){
+  if(anim){cancelAnimationFrame(anim);anim=null;}
+  let sc; do{ sc=Math.floor(Math.random()*3); }while(sc===U.scene && Math.random()<.7);
+  U.scene=sc;
+  U.parts=SCENES[sc].umeStart.concat(UME_REST);
+  const keys=U.parts.filter(x=>typeof x==='object').map(x=>x.k);
+  const n=Math.min(keys.length,ULV_N[U.lv]);
+  U.blanks=new Set(shuffle(keys).slice(0,n));
+  U.fill={}; U.sel=null; U.res=null; U.checked=false; U.done=false;
+  [0,1,2].forEach(i=>document.getElementById('ulv-'+i).classList.toggle('on',i===U.lv));
+  document.getElementById('u-scene').textContent=SCENES[sc].name; phrasify(document.getElementById('u-scene'));
+  say('u-say','','');
+  drawFig(sc,0,false,0); setCap(false);
+  renderUme();
+}
+function renderUme(){
+  const s=document.getElementById('sent'); s.innerHTML='';
+  let hold=null;   // 直前のあな／太字。うしろの助詞と１つの文節にする
+  U.parts.forEach(x=>{
+    if(typeof x==='string'){
+      let t=x;
+      if(hold){ const m=t.match(/^[ぁ-んー、。]+/); if(m){ const p0=phrases(t)[0]; const lead=/^[ぁ-んー、。]+$/.test(p0)?p0:m[0]; const sp=document.createElement('span'); sp.className='w'; sp.textContent=lead; hold.appendChild(sp); t=t.slice(lead.length);} hold=null; }
+      s.appendChild(document.createTextNode(t)); return;
+    }
+    const wrapS=document.createElement('span'); wrapS.className='w'; s.appendChild(wrapS); hold=wrapS;
+    if(!U.blanks.has(x.k)){ const b=document.createElement('b'); b.textContent=BL[x.k].a; wrapS.appendChild(b); return; }
+    const b=document.createElement('button'); b.className='blank'; b.id='bl-'+x.k;
+    const v=U.fill[x.k]; b.textContent=v||'？'; if(!v)b.classList.add('empty');
+    if(U.sel===x.k) b.classList.add('sel');
+    if(U.res&&U.res[x.k]!==undefined) b.classList.add(U.res[x.k]?'ok':'ng');
+    b.onclick=()=>{ if(U.done)return; if(U.res&&U.res[x.k])return; ensureAudio(); sfx('click'); U.sel=x.k; renderUme(); };
+    wrapS.appendChild(b);
+  });
+  const cb=document.getElementById('choicebar'); cb.innerHTML='';
+  if(U.sel&&!U.done){
+    const lab=document.createElement('span'); lab.className='hint'; lab.textContent='えらぶ：'; cb.appendChild(lab);
+    shuffleFixed(BL[U.sel].opts,U.sel).forEach(o=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick=()=>{ if(Date.now()-(U.lastPick||0)<400) return; U.lastPick=Date.now(); chooseOpt(o); };   // ２回すばやく押しても、次の穴まで勝手にうめない
+      cb.appendChild(b);
+    });
+  }else{
+    const h=document.createElement('span'); h.className='hint'; h.textContent=''; cb.appendChild(h);
+  }
+  phrasify(s);
+  const all=[...U.blanks].every(k=>U.fill[k]);
+  document.getElementById('u-check').disabled=!all||U.done;
+}
+const optOrder={};
+/* 文の欄は、いちばん行が多くなる問題の高さをはじめからとる（「つぎの問題」で説明欄やボタンが上下に動かないように） */
+function fixSentHeight(){
+  const s=document.getElementById('sent'); if(!s.offsetParent) return;
+  const save={scene:U.scene,parts:U.parts,blanks:U.blanks,fill:U.fill,sel:U.sel,res:U.res,done:U.done};
+  s.style.minHeight=''; let mx=0;
+  SCENES.forEach((sc,i)=>{
+    U.scene=i; U.parts=sc.umeStart.concat(UME_REST); U.sel=null; U.res=null; U.done=false;
+    const ks=U.parts.filter(x=>typeof x==='object').map(x=>x.k);
+    [[new Set(),{}],[new Set(ks),{}],[new Set(ks),Object.fromEntries(ks.map(k=>[k,BL[k].opts.reduce((a,b)=>b.length>a.length?b:a)]))]].forEach(([bl,fl])=>{
+      U.blanks=bl; U.fill=fl; renderUme(); mx=Math.max(mx,s.getBoundingClientRect().height);
+    });
+  });
+  Object.assign(U,save); renderUme();
+  s.style.minHeight=Math.ceil(mx)+'px';
+}
+/* 大きい画面（1366×768より広くて高い）では、画面全体を同じ比率で拡大する。余白だけが広がらないように */
+function fitZoom(){ const z=Math.min(innerWidth/1366, innerHeight/768, 1.8); const on=z>1.02, d=document.documentElement; d.style.zoom = on ? z.toFixed(3) : '';
+  d.style.setProperty('--vh', on ? (innerHeight/z).toFixed(1)+'px' : '100vh'); d.style.setProperty('--vw', on ? (innerWidth/z/100).toFixed(2)+'px' : '1vw'); }   /* 拡大中は vh・vw も拡大前の大きさで計算する */
+fitZoom();
+let sentT; window.addEventListener('resize',()=>{ fitZoom(); clearTimeout(sentT); sentT=setTimeout(fixSentHeight,150); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fixSentHeight);
+function shuffleFixed(opts,k){ if(!optOrder[k]||optOrder[k].seed!==U.scene+'_'+U.lv+'_'+[...U.blanks].join()) optOrder[k]={seed:U.scene+'_'+U.lv+'_'+[...U.blanks].join(), o:shuffle(opts)}; return optOrder[k].o; }
+function chooseOpt(o){
+  U.fill[U.sel]=o; if(U.res)delete U.res[U.sel];
+  const order=U.parts.filter(x=>typeof x==='object'&&U.blanks.has(x.k)).map(x=>x.k);
+  const nxt=order.find(k=>!U.fill[k]);
+  U.sel=nxt||null; renderUme();
+}
+/* もう１回：同じ文・同じあなを、からにしてやり直す（えらぶ順は混ぜなおす） */
+function retryUme(){
+  if(anim){cancelAnimationFrame(anim);anim=null;}
+  ensureAudio(); sfx('click');
+  U.fill={}; U.sel=null; U.res=null; U.checked=false; U.done=false;
+  for(const k in optOrder) delete optOrder[k];
+  say('u-say','','');
+  drawFig(U.scene,0,false,0); setCap(false);
+  renderUme();
+}
+function checkUme(){
+  if(U.done)return;
+  U.res={}; let ngs=[];
+  U.parts.forEach(x=>{ if(typeof x==='object'&&U.blanks.has(x.k)){ const ok=U.fill[x.k]===BL[x.k].a; U.res[x.k]=ok; if(!ok)ngs.push(x.k);} });
+  U.sel=null;
+  if(!ngs.length){
+    U.done=true; renderUme(); sfx('clear');
+    if(!U.checked) addStreak(true);
+    say('u-say','ok','<b>正解！</b> 空気のかたまりが動いて雲になるのを見よう。');
+    playRise(U.scene,st=>{ if(st>0)sfx('step'); },()=>{ setCap(true);
+      say('u-say','ok','<b>正解！</b> '+(U.lv<2?'なれたら、あなをふやしてみよう。':'ぜんぶうめられた。<span class="w">「つぎの問題」で、</span>ちがうきっかけでも。'));
+    });
+    return;
+  }
+  if(!U.checked) addStreak(false);
+  U.checked=true; sfx('ng');
+  U.sel=ngs[0]; renderUme();
+  say('u-say','ng',`<b>赤いところがちがう</b>（${Z(ngs.length)}つ）。`+BL[ngs[0]].why);
+}
+
+
+/* 文節で折り返す（文節の途中で改行しない）：単語に分け、助詞・送りがな・句読点は前にくっつける */
+const SEG = (typeof Intl!=='undefined' && Intl.Segmenter) ? new Intl.Segmenter('ja',{granularity:'word'}) : null;
+function phrases(t){
+  if(!SEG) return [t];
+  const out=[]; let open=false;
+  for(const {segment:w} of SEG.segment(t)){
+    const attach = out.length && !open && !/[、。！？]$/.test(out[out.length-1]) && (/^[ぁ-んゃゅょっー、。，．）」』・…！？：）〕]+$/.test(w)) && (out[out.length-1].length+w.length<=14);
+    if(attach) out[out.length-1]+=w;
+    else if(open){ out[out.length-1]+=w; open=false; }
+    else out.push(w);
+    if(/[（「『〔(]$/.test(w)) open=true;
+  }
+  // 短いかっこ書き「（ふくらむ）」は、前のことばと同じ行に置く
+  const res=[];
+  for(let i=0;i<out.length;i++){
+    if(/^（/.test(out[i])){
+      let j=i, grp=out[i];
+      while(!/）/.test(grp) && j+1<out.length){ j++; grp+=out[j]; }
+      if(grp.length<=13){ if(res.length) res[res.length-1]+=grp; else res.push(grp); i=j; continue; }
+    }
+    // ひとまとまりの語（はい上がる・おし縮める・氷の粒）を分けない
+    if(res.length && (/(はい|おし)$/.test(res[res.length-1]) && /^(上が|縮め)/.test(out[i]) || /氷の$/.test(res[res.length-1]) && /^粒/.test(out[i]))){ res[res.length-1]+=out[i]; continue; }
+    res.push(out[i]);
+  }
+  // 文のおわりの短い文節（「流れ。」「目安。」）だけが次の行に落ちないよう、１つ前とつなぐ
+  if(res.length>=2 && res[res.length-1].replace(/[、。！？）」\s]/g,'').length<=3) res.splice(-2,2,res[res.length-2]+res[res.length-1]);
+  return res;
+}
+function phrasify(root){
+  if(!root) return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+  const nodes=[]; while(walker.nextNode()){ const n=walker.currentNode; if(n.parentNode.closest('.w,svg,button.blank,.opt,.no')) continue; if(n.nodeValue.trim()) nodes.push(n); }
+  nodes.forEach(n=>{
+    const ps=phrases(n.nodeValue);   // 短い文も包む（「正解！」が「正｜解！」と切れないように）
+    const f=document.createDocumentFragment();
+    ps.forEach(p=>{ if(/^\s+$/.test(p)){ f.appendChild(document.createTextNode(p)); return; }   // 空白は包まない（ここで折り返せるように）
+      const sp=document.createElement('span'); sp.className='w'; sp.textContent=p; f.appendChild(sp); });
+    n.parentNode.replaceChild(f,n);
+  });
+  // 太字のことばと、あとに続く「する」「は」などを同じ行に置く
+  root.querySelectorAll('b').forEach(bb=>{
+    if(bb.closest('.w')) return;
+    if(/。$/.test(bb.textContent)||bb.querySelector('br')) return;   // 文が終わっている太字（「①がちがう。」）は、次の文とつなげない
+    const nx=bb.nextSibling;
+    if(nx && nx.nodeType===3){   // 短くて分けられなかった文（「すること。」）
+      const m=nx.nodeValue.match(/^[ぁ-んー、。）]+/);
+      if(m){ const wr=document.createElement('span'); wr.className='w'; bb.parentNode.insertBefore(wr,bb); wr.appendChild(bb); wr.appendChild(document.createTextNode(m[0])); nx.nodeValue=nx.nodeValue.slice(m[0].length); }
+      return;
+    }
+    if(nx && nx.nodeType===1 && nx.classList.contains('w') && /^[ぁ-んー、。）（]/.test(nx.textContent)){
+      const wr=document.createElement('span'); wr.className='w';
+      bb.parentNode.insertBefore(wr,bb); wr.appendChild(bb); wr.appendChild(nx);
+    }
+  });
+}
+function say(id,cls,html){ const d=document.getElementById(id); d.className='say'+(cls?' '+cls:''); d.innerHTML=html.replace(/。(?=.)/g,'。<br>'); phrasify(d); }   // 文のおわり（。）で改行する。文のとちゅうで行がかわらないように
+
+/* ══ タイムアタック：上昇 → 膨張 → 冷える → 凝結 を、すばやく順に押す ══ */
+const HAY=['上昇','膨張','冷える','凝結'];
+const HAY_S=[0,1,2,5];   // 押したところまで、図の空気のかたまりを進める（凝結＝雲）
+const H={scene:0, order:[], k:0, miss:0, t0:0, done:false, timer:null};
+function hayFmt(ms){ const t=Math.min(99.9,ms/1000); return Z(t.toFixed(1)).replace('.','．'); }
+function hayBest(){ const b=loadP().htime; document.getElementById('h-best').textContent=b?hayFmt(b)+'秒':'－'; }
+function newHay(){
+  if(anim){cancelAnimationFrame(anim);anim=null;}
+  clearInterval(H.timer); H.timer=null;
+  let sc; do{ sc=Math.floor(Math.random()*3); }while(sc===H.scene && Math.random()<.7);
+  H.scene=sc; H.k=0; H.miss=0; H.t0=0; H.done=false;
+  do{ H.order=shuffle(HAY); }while(H.order.join()===HAY.join());
+  document.getElementById('h-scene').textContent=SCENES[sc].name; phrasify(document.getElementById('h-scene'));
+  document.getElementById('h-time').textContent=hayFmt(0);
+  say('h-say','','');
+  renderHay(); hayBest();
+  if(mode==='hay'){ drawFig(sc,0,false,0); setCap(false); }
+}
+function renderHay(){
+  const sl=document.getElementById('h-slots'); sl.innerHTML='';
+  HAY.forEach((w,i)=>{ const d=document.createElement('div'); d.className='hslot'+(i<H.k?' filled':'');
+    d.innerHTML='<span class="no">'+'①②③④'[i]+'</span>'+(i<H.k?w:''); sl.appendChild(d); });
+  const wd=document.getElementById('h-words'); wd.innerHTML='';
+  H.order.forEach(w=>{ const b=document.createElement('button'); b.className='hword'+(HAY.indexOf(w)<H.k?' used':''); b.textContent=w;
+    b.onclick=()=>pressHay(w,b); wd.appendChild(b); });
+}
+function pressHay(w,b){
+  if(H.done || HAY.indexOf(w)<H.k) return;   // 終わったあと・入れたあとのことばは反応しない（二度押し）
+  ensureAudio();
+  if(!H.t0){ H.t0=performance.now(); H.timer=setInterval(()=>{ document.getElementById('h-time').textContent=hayFmt(performance.now()-H.t0); },100); }
+  if(w!==HAY[H.k]){
+    H.miss++; sfx('ng'); b.classList.remove('ng'); void b.offsetWidth; b.classList.add('ng');
+    setTimeout(()=>b.classList.remove('ng'),400);
+    return;
+  }
+  sfx('step'); H.k++;
+  drawFig(H.scene,HAY_S[H.k-1],true,H.k===4?5:0);
+  renderHay();
+  if(H.k===4) finishHay();
+}
+function finishHay(){
+  const ms=performance.now()-H.t0; clearInterval(H.timer); H.timer=null; H.done=true;
+  document.getElementById('h-time').textContent=hayFmt(ms);
+  const p=loadP(); const isBest=H.miss===0 && (!p.htime || ms<p.htime);
+  if(isBest){ p.htime=Math.round(ms); saveP(p); }
+  addStreak(H.miss===0);
+  sfx(isBest?'clear':'ok'); setCap(true); hayBest();
+  say('h-say','ok', '<b>'+hayFmt(ms)+'秒</b>'+(H.miss?'（まちがい '+Z(H.miss)+'回）':'')+(isBest?'　<b>ベスト更新！</b>':''));
+}
+
+/* ── はじめ ── */
+(function init(){
+  document.getElementById('soundBtn').textContent=soundOn?'音 あり':'音 なし';
+  document.querySelectorAll('.lead').forEach(phrasify);
+  const p=loadP(); N.lv=p.nlv||0; U.lv=p.ulv||0;
+  N.scene=-1; U.scene=-1;
+  newNarabe(); newUme(); newHay();
+  setMode(['ume','hay'].includes(p.mode)?p.mode:'narabe');
+})();
+</script>
+</body>
+</html>
