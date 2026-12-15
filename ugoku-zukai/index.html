@@ -227,10 +227,7 @@
           <circle class="vd" id="v7" cx="405" cy="540" r="25" fill="#a6d2f5" stroke="#2f86d6" stroke-width="3"/>
           <circle class="vd" id="v8" cx="465" cy="540" r="25" fill="#a6d2f5" stroke="#2f86d6" stroke-width="3"/>
           <circle class="vd" id="v9" cx="525" cy="540" r="25" fill="#a6d2f5" stroke="#2f86d6" stroke-width="3"/>
-          <text x="465" y="136" font-size="28" font-weight="700" fill="#5f5a52" text-anchor="middle">（１こ＝約１ｇ）</text>
           <text x="465" y="736" font-size="28" font-weight="900" fill="#24293f" text-anchor="middle">飽和水蒸気量</text>
-          <text id="satx" x="465" y="772" font-size="30" font-weight="900" fill="#24293f" text-anchor="middle">１７．３ｇ</text>
-          <text id="vapx" x="465" y="812" font-size="30" font-weight="900" fill="#2f86d6" text-anchor="middle">水蒸気 ９．４ｇ</text>
         </g>
       </svg>
     </div>
@@ -345,7 +342,6 @@ for(let v=19; v>=10; v--) tl.set("#tt", { textContent:zen(v)+"℃" }, T3 + D3*(2
 for(let i=1;i<=20;i++){   // 器が小さくなる（温度に合わせる）
   const T = 20 - 10*i/20, t = T3 + D3*i/20;
   tl.to("#vf", { attr:{ y:690-sat(T)*UNIT, height:sat(T)*UNIT }, duration:D3/20, ease:"none" }, t - D3/20);
-  if(i%4===0 || i===20) tl.set("#satx", { textContent:zen(sat(T).toFixed(1))+"ｇ" }, t);
 }
 tl.to("#base", { attr:{ x2:1100 }, duration:0.6, ease:"power2.out" }, S(18.3));
 tl.to("#base-t", { opacity:1, duration:0.4 }, S(18.5));
@@ -361,16 +357,12 @@ for(let v=9; v>=5; v--) tl.set("#tt", { textContent:zen(v)+"℃" }, T4 + D4*(10-
 for(let i=1;i<=15;i++){
   const T = 10 - 5*i/15, t = T4 + D4*i/15;
   tl.to("#vf", { attr:{ y:690-sat(T)*UNIT, height:sat(T)*UNIT }, duration:D4/15, ease:"none" }, t - D4/15);
-  if(i%3===0) {
-    tl.set("#satx", { textContent:zen(sat(T).toFixed(1))+"ｇ" }, t);
-    tl.set("#vapx", { textContent:"水滴 "+zen((VAP-sat(T)).toFixed(1))+"ｇ", attr:{ fill:"#1f63c4" } }, t);
-  }
 }
-// 器からあふれた分（上の列）と、かたまりの中の粒が水滴になる
-// 水滴になった分が０．５・１．５・２．５ｇをこえたときに１こずつ（１こ＝約１ｇ）
-[["#v7",1,T4+0.6],["#v8",4,T4+1.75],["#v9",7,T4+2.85]].forEach(([v,i,t]) => {
+// 器からあふれた分（上の列）が水滴になる。かたまりの中の粒は１回に２こずつ、あわせて６こが水滴になる
+// （2026-12-16 新井さんの指示：水滴は６粒くらい。何ｇの数字は出さない）
+[["#v7",[1,3],T4+0.6],["#v8",[4,8],T4+1.75],["#v9",[7,0],T4+2.85]].forEach(([v,ii,t]) => {
   tl.to(v, { attr:{ fill:"#1f63c4", stroke:"#1f63c4" }, duration:0.25 }, t);
-  tl.to(document.querySelectorAll(".pd")[i], { attr:{ fill:"#1f63c4", stroke:"#1f63c4", r:8 }, duration:0.25 }, t);
+  ii.forEach(i => tl.to(document.querySelectorAll(".pd")[i], { attr:{ fill:"#1f63c4", stroke:"#1f63c4", r:8 }, duration:0.25 }, t));
 });
 
 // ── 上のキーワード：その場面で「いま」のものを紺に、すんだものは白に
@@ -386,7 +378,7 @@ capOut("#cap4", S(23.5));
 capIn("#cap5", S(23.7));
 tl.to("#arw", { opacity:0, duration:0.4 }, S(23.8));
 tl.to("#plab", { opacity:0, duration:0.4 }, S(23.8));
-// 空気のかたまりが、その場所でだんだん雲に変わる（アプリと同じ）。粒（水滴３こ・水蒸気６こ）は動かさずに残す
+// 空気のかたまりが、その場所でだんだん雲に変わる（アプリと同じ）。粒（水滴６こ・水蒸気３こ）は動かさずに残す
 tl.to("#cloud", { opacity:1, duration:1.2, ease:"power1.inOut" }, S(24.0));
 tl.to("#cloud-in", { scale:1, duration:1.6, ease:"power2.out" }, S(24.0));
 tl.to("#pbody", { opacity:0, duration:1.2, ease:"power1.inOut" }, S(24.0));

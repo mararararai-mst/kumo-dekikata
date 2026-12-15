@@ -194,14 +194,18 @@ a.ccard{text-decoration:none;}
 .ctitle{margin:0; font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif; font-size:30px; font-weight:900;}
 .csub{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
 .csub.c3{grid-template-columns:repeat(3,minmax(0,1fr));}
-.ccard.item{flex-direction:row; align-items:center; padding:18px 44px 18px 20px; min-height:96px;}
-.ccard.item > div{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;}
-.ccard.item .arr{bottom:auto; top:50%; transform:translateY(-50%);}
+.ccard.item{flex-direction:row; align-items:center; padding:30px 64px 30px 38px; min-height:210px; border-radius:22px;}
+.ccard.item > div{flex:1; min-width:0; display:flex; flex-direction:column; gap:12px;}
+.ccard.item h2{font-size:46px;}
+.ccard.item p{font-size:21px;}
+.csub.c3 .ccard.item h2{font-size:38px;}   /* ３列はせまいので少し小さく（タイムアタックが１行に入る大きさ） */
+.ccard.item .arr{bottom:auto; top:50%; transform:translateY(-50%); right:24px; font-size:24px;}
+.csub{gap:16px;}
 body.cov .tabs{display:none;}   /* 表紙では上のタブを出さない（せまい画面で、見えないタブの分の空きができないように） */
 @media(max-width:700px){ .csub, .csub.c3{grid-template-columns:minmax(0,1fr);} }
 @media(min-width:701px) and (max-width:900px){ .csub.c3{grid-template-columns:repeat(2,minmax(0,1fr));} }   /* ３まい横はせまくて字があふれるので２列に */
 @media(max-width:420px){ .tabs{flex-wrap:wrap;} }   /* いちばんせまい画面では、タブを２段にして画面の外に出さない */
-@media(max-width:560px){ .cbig{grid-template-columns:minmax(0,1fr);} .ccard.big{min-height:150px;} .ccard.big h2{font-size:36px;} }
+@media(max-width:560px){ .cbig{grid-template-columns:minmax(0,1fr);} .ccard.big{min-height:150px;} .ccard.big h2{font-size:36px;} .ccard.item{min-height:110px; padding:20px 48px 20px 22px;} .ccard.item h2{font-size:28px;} .ccard.item p{font-size:17px;} }
 
 .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 18px; border-radius:14px; font-weight:700; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20;}
 .toast.show{opacity:1;}
