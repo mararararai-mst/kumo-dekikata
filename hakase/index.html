@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雲ハカセに聞く｜雲のでき方 中２理科・天気とその変化</title>
+<meta property="og:title" content="雲ハカセに聞く｜雲のでき方 中２理科">
+<meta property="og:description" content="雲や天気のふしぎを、雲ハカセ（AI）に質問できます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#f4ece0;      /* 地：生成り（雲アプリ本体とそろえる） */
+  --ink:#24293f;
+  --ink-soft:#6e6053;    /* 補助の文字（白の上で 6.07:1） */
+  --yama:#e3b33c; --yama-d:#a77f17;
+  --sub:#e9e0d0; --sub-d:#c6b89f;
+  --slot:#f6f1e8;
+  --sky:#e2eff9;         /* ハカセのふきだし */
+  --sky-d:#2f86d6;       /* ハカセの印の地（雲アプリの水蒸気の青） */
+  --ng-l:#fde4e6; --ng:#c8323a;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; height:100%;}
+body{
+  background:var(--ground); color:var(--ink);
+  font-family:'UD デジタル 教科書体 N-R','UD Digi Kyokasho N-R','Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Yu Gothic UI','Meiryo',sans-serif;
+  font-size:16px; line-height:1.7; word-break:auto-phrase;
+}
+h1,.btn,.chip,.left,.who,.count{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif;}
+.wrap{max-width:780px; margin:0 auto; height:100%; height:100dvh; padding:8px 12px 12px; display:flex; flex-direction:column;}
+
+header{flex:none; display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+header h1{font-size:21px; font-weight:900; margin:0; white-space:nowrap;}
+header .sp{flex:1}
+.left{flex:none; text-align:center; font-size:14px; font-weight:700; white-space:nowrap; background:#fff; border-radius:12px; padding:5px 10px;}
+.left b{font-size:18px; font-weight:900; display:inline-block; width:2.1em; text-align:center;}   /* 数字が１けたでも２けたでも幅が変わらない */
+
+.btn{
+  border:none; border-radius:12px; padding:9px 18px; font-size:16px; font-weight:900; cursor:pointer; white-space:nowrap; text-decoration:none; display:inline-block;
+  background:var(--yama); color:var(--ink); box-shadow:0 4px 0 var(--yama-d); transition:transform .08s, box-shadow .08s;
+}
+.btn:active{transform:translateY(4px); box-shadow:0 0 0 var(--yama-d);}
+.btn.sub{background:var(--sub); box-shadow:0 4px 0 var(--sub-d); padding:6px 14px; font-size:15px;}
+.btn.sub:active{box-shadow:0 0 0 var(--sub-d);}
+.btn:disabled{opacity:.4; cursor:default; transform:none; box-shadow:0 4px 0 var(--yama-d);}
+
+.panel{flex:1; min-height:0; background:#fff; border-radius:16px; display:flex; flex-direction:column; overflow:hidden;}
+.log{flex:1; min-height:0; overflow-y:auto; padding:16px 16px 8px; display:flex; flex-direction:column; gap:14px;}
+
+.row{display:flex; gap:10px; align-items:flex-start;}
+.row.me{justify-content:flex-end;}
+.mark{flex:none; width:40px; height:40px;}
+.mark svg{display:block; width:40px; height:40px;}
+.body{max-width:min(560px, 82%);}
+.who{font-size:12px; font-weight:700; color:var(--ink-soft); margin:0 0 2px 4px;}
+.bubble{border-radius:14px; padding:9px 14px; white-space:pre-wrap; overflow-wrap:anywhere;}
+.hakase .bubble{background:var(--sky); border-top-left-radius:4px;}
+.me .bubble{background:var(--slot); border-top-right-radius:4px;}
+.row.err .bubble{background:var(--ng-l);}
+.row.err .who{color:var(--ng);}
+
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;}
+.chip{border:none; border-radius:12px; padding:6px 12px; font-size:15px; font-weight:700; cursor:pointer; color:var(--ink);
+  background:var(--sub); box-shadow:0 4px 0 var(--sub-d); transition:transform .08s, box-shadow .08s;}
+.chip:active{transform:translateY(4px); box-shadow:0 0 0 var(--sub-d);}
+.chip:disabled{opacity:.4; cursor:default; transform:none; box-shadow:0 4px 0 var(--sub-d);}
+
+.dots span{display:inline-block; animation:blink 1.2s infinite both;}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+.ask{flex:none; padding:10px 14px 12px; border-top:2px solid var(--slot);}
+.note{margin:0 0 8px; font-size:14px; font-weight:700; color:var(--ink);}
+.note b{color:var(--ng);}
+.inrow{display:flex; gap:10px; align-items:stretch;}
+textarea{
+  flex:1; min-width:0; resize:none; height:3.6em; border:none; border-radius:12px; padding:8px 12px;
+  background:var(--slot); color:var(--ink); font:inherit; line-height:1.5;
+}
+textarea:focus{outline:3px solid var(--ink); outline-offset:0;}
+textarea:disabled{opacity:.6;}
+.inrow .btn{flex:none; align-self:center; padding:12px 22px; font-size:17px;}
+.count{text-align:right; font-size:12px; color:var(--ink-soft); margin-top:4px; height:1.6em;}
+.count.full{color:var(--ng); font-weight:700;}
+
+/* タブ（聞く／みんなの質問） */
+.tabs{flex:none; display:flex; gap:10px; margin:0 0 10px;}
+.tab{border:none; border-radius:12px; padding:6px 18px; font-size:16px; font-weight:900; cursor:pointer; color:var(--ink);
+  background:var(--sub); box-shadow:0 4px 0 var(--sub-d); transition:transform .08s, box-shadow .08s;}
+.tab:active{transform:translateY(4px); box-shadow:0 0 0 var(--sub-d);}
+.tab.on{background:var(--yama); box-shadow:0 4px 0 var(--yama-d); outline:3px solid var(--ink);}
+.tab,.bhead h2,.bcard .bq,.badge{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif;}
+.view[hidden]{display:none !important;}
+.view{flex:1; min-height:0; display:flex; flex-direction:column;}
+
+/* みんなの質問 */
+.bhead{flex:none; display:flex; align-items:center; gap:10px; padding:12px 16px 10px; border-bottom:2px solid var(--slot);}
+.bhead h2{margin:0; font-size:18px; font-weight:900;}
+.bhead .sub2{font-size:13px; color:var(--ink-soft);}
+.blist{flex:1; min-height:0; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:12px;}
+.bcard{background:var(--sky); border-radius:14px; padding:10px 14px;}
+.bcard .bq{font-size:16px; font-weight:900; margin:0 0 4px; overflow-wrap:anywhere;}
+.bcard .ba{margin:0; overflow-wrap:anywhere;}
+.badge{display:inline-block; margin-left:8px; padding:0 9px; border-radius:10px; background:var(--yama); font-size:13px; font-weight:900; white-space:nowrap; vertical-align:2px;}
+.bempty{color:var(--ink-soft); font-weight:700; text-align:center; margin:30px 0;}
+
+/* 警告（画面いっぱい） */
+.warn{position:fixed; inset:0; z-index:50; background:#9e0f1c; display:flex; align-items:safe center; justify-content:center; padding:48px 16px; overflow-y:auto;}
+.warn[hidden]{display:none;}
+.warn .band{position:fixed; left:0; right:0; height:34px; z-index:1;
+  background:repeating-linear-gradient(-45deg,#f2c744 0 22px,#24293f 22px 44px);}  /* 立入禁止の帯（しま模様。図形のグラデーションではない） */
+.warn .band.top{top:0} .warn .band.bot{bottom:0}
+.warn .card{position:relative; background:#fff; border-radius:18px; max-width:640px; width:100%; padding:26px 26px 22px; text-align:center;}
+.warn .card.shake{animation:shake .5s linear 0s 3;}
+.warn.l3 .card.shake{animation:shake .5s linear 0s 6;}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-14px) rotate(-1deg)}35%{transform:translateX(12px) rotate(1deg)}55%{transform:translateX(-9px)}75%{transform:translateX(6px)}}
+.warn svg{width:110px; height:96px; display:block; margin:0 auto 6px;}
+.warn h2{font-family:'Zen Maru Gothic',sans-serif; font-size:44px; font-weight:900; color:#c8323a; margin:0 0 8px; letter-spacing:.08em;}
+.warn.l2 h2,.warn.l3 h2{font-size:48px;}
+.warn .msg{font-size:19px; font-weight:700; line-height:1.7; margin:0 0 18px; text-align:left;}
+.warn .close{background:#24293f; color:#fff; box-shadow:0 4px 0 #000; font-size:17px; padding:10px 26px;}
+.warn .close:active{box-shadow:0 0 0 #000;}
+.warn .close:disabled{opacity:.45; box-shadow:0 4px 0 #000;}
+
+@media (max-width:520px){
+  header{gap:8px;}
+  header h1{font-size:17px;}
+  .btn.sub{padding:5px 10px; font-size:14px;}
+  .left{font-size:13px; padding:5px 8px;}
+  .left .today{display:none;}
+  .log{padding:12px 10px 6px;}
+  .mark,.mark svg{width:32px; height:32px;}
+  .body{max-width:86%;}
+  .tab{padding:5px 12px; font-size:15px;}
+  .blist{padding:12px 10px;}
+  .warn h2{font-size:34px;}
+  .warn.l2 h2,.warn.l3 h2{font-size:36px;}
+  .warn .msg{font-size:16px;}
+  .warn .card{padding:20px 16px 18px;}
+  .warn svg{width:84px; height:74px;}
+}
+@media (max-width:360px){
+  .wrap{padding:6px 8px 8px;}
+  header{gap:6px;}
+  header h1{font-size:15px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="btn sub" href="../index.html">もどる</a>
+    <h1>雲ハカセ</h1>
+    <span class="sp"></span>
+    <span class="left" id="left"><span class="today">きょう </span>あと <b id="leftN">－</b> 回</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab on" id="tabAsk">聞く</button>
+    <button class="tab" id="tabBoard">みんなの質問</button>
+  </nav>
+
+  <main class="panel">
+   <section class="view" id="viewAsk">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="ask">
+      <p class="note"><b>名前・学校名・住所など、自分のことは書かないでね。</b>聞いた質問と答えは、名前なしで「みんなの質問」にのることがあります。</p>
+      <div class="inrow">
+        <textarea id="q" rows="2" placeholder="例：雲はどうして白いの？" aria-label="雲ハカセへの質問"></textarea>
+        <button class="btn" id="send" disabled>聞く</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+   </section>
+   <section class="view" id="viewBoard" hidden>
+    <div class="bhead"><h2>みんなの質問</h2><span class="sub2">名前は出ません</span><span class="sp" style="flex:1"></span><button class="btn sub" id="reload">新しくする</button></div>
+    <div class="blist" id="blist"></div>
+   </section>
+  </main>
+</div>
+
+<div class="warn" id="warn" hidden role="alertdialog" aria-modal="true" aria-labelledby="warnTitle">
+  <div class="band top"></div><div class="band bot"></div>
+  <div class="card" id="warnCard">
+    <svg viewBox="0 0 110 96" aria-hidden="true"><path d="M55 4 L106 92 H4 Z" fill="#f2c744" stroke="#24293f" stroke-width="6" stroke-linejoin="round"/><rect x="49" y="30" width="12" height="36" rx="5" fill="#24293f"/><circle cx="55" cy="78" r="6.5" fill="#24293f"/></svg>
+    <h2 id="warnTitle">警告</h2>
+    <p class="msg" id="warnMsg"></p>
+    <button class="btn close" id="warnClose" disabled>とじる</button>
+  </div>
+</div>
+
+<script>
+// ===== 設定 =====
+// デプロイしたあと、中継サーバーのURLをここに入れる（例 "https://kumo-hakase.xxxx.workers.dev"）
+const PROD_API = "https://kumo-hakase.m-arararara-i.workers.dev";
+// 手元で試すときだけ ?api=http://localhost:8787 で差しかえられる（localhost だけ）
+const params = new URLSearchParams(location.search);
+let API = PROD_API;
+const apiParam = params.get("api");
+if (apiParam && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(apiParam)) API = apiParam;
+
+const MAX_CHARS = 120;
+const DEVICE_LIMIT = 20;
+
+// ===== 小さな道具 =====
+const ZEN = "０１２３４５６７８９";
+const zen = (s) => String(s).replace(/[0-9]/g, (d) => ZEN[+d]);
+const $ = (id) => document.getElementById(id);
+const log = $("log"), q = $("q"), send = $("send"), count = $("count"), leftN = $("leftN");
+
+function jstDay(){ return new Date(Date.now() + 9*3600*1000).toISOString().slice(0,10); }
+
+// 端末のしるし（ランダム。名前などはふくまない）
+function deviceId(){
+  let id = "";
+  try{ id = localStorage.getItem("kumoHakaseDevice") || ""; }catch(e){}
+  if(!/^[a-f0-9]{32}$/.test(id)){
+    const a = new Uint8Array(16); crypto.getRandomValues(a);
+    id = [...a].map(b => b.toString(16).padStart(2,"0")).join("");
+    try{ localStorage.setItem("kumoHakaseDevice", id); }catch(e){}
+  }
+  return id;
+}
+// のこり回数（日付がかわったらもどす）
+function loadLeft(){
+  try{
+    const o = JSON.parse(localStorage.getItem("kumoHakaseLeft") || "null");
+    if(o && o.day === jstDay() && Number.isFinite(o.n)) return o.n;
+  }catch(e){}
+  return DEVICE_LIMIT;
+}
+function saveLeft(n){
+  try{ localStorage.setItem("kumoHakaseLeft", JSON.stringify({day:jstDay(), n})); }catch(e){}
+}
+let left = loadLeft();
+function showLeft(){ leftN.textContent = zen(left); }
+
+// ===== ハカセの印 =====
+// 顔つきの白い雲（2026-12-15 新井さんが比較で選んだ案２）
+function markSvg(){
+  const face = '<circle cx="16.5" cy="23" r="1.9" fill="#24293f"/><circle cx="23.5" cy="23" r="1.9" fill="#24293f"/><path d="M18 27.2 q2 1.6 4 0" stroke="#24293f" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  return '<div class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2f86d6"/>'
+    + '<path d="M9 29 a6 6 0 0 1 1.5-11.8 a8 8 0 0 1 15-2.4 a6.5 6.5 0 0 1 5.6 8.6 a3.9 3.9 0 0 1-1.3 5.6 z" fill="#fff"/>'
+    + face + '</svg></div>';
+}
+
+// ===== ふきだし =====
+function addRow(kind, text){
+  const row = document.createElement("div");
+  row.className = "row " + (kind === "me" ? "me" : "hakase") + (kind === "err" ? " err" : "");
+  const body = document.createElement("div"); body.className = "body";
+  if(kind !== "me"){
+    const who = document.createElement("div"); who.className = "who";
+    who.textContent = kind === "err" ? "おしらせ" : "雲ハカセ";
+    body.appendChild(who);
+  }
+  const b = document.createElement("div"); b.className = "bubble";
+  if(text instanceof Node) b.appendChild(text); else b.textContent = text;
+  body.appendChild(b);
+  if(kind !== "me") row.insertAdjacentHTML("afterbegin", markSvg());
+  row.appendChild(body);
+  log.appendChild(row);
+  log.scrollTop = log.scrollHeight;
+  return {row, bubble:b};
+}
+
+const EXAMPLES = ["雲はどうしてできるの？", "飛行機雲はなぜできるの？", "雨と雪はどうちがうの？"];
+function greet(){
+  const frag = document.createDocumentFragment();
+  frag.appendChild(document.createTextNode("やあ、雲ハカセだよ。雲や天気のふしぎなら、なんでも聞いてね。"));
+  const chips = document.createElement("div"); chips.className = "chips";
+  for(const t of EXAMPLES){
+    const c = document.createElement("button"); c.className = "chip"; c.textContent = t;
+    c.addEventListener("click", () => { if(!busy && !locked){ q.value = t; onInput(); ask(); } });
+    chips.appendChild(c);
+  }
+  frag.appendChild(chips);
+  addRow("hakase", frag);
+}
+
+// ===== 入力 =====
+let busy = false, locked = false;
+const history = [];   // {role, content}。続けて聞くときに前のやりとりを送る
+
+function len(s){ return [...s].length; }
+function onInput(){
+  if(len(q.value) > MAX_CHARS) q.value = [...q.value].slice(0, MAX_CHARS).join("");
+  const n = len(q.value);
+  count.textContent = zen(n) + "／" + zen(MAX_CHARS) + "字";
+  count.classList.toggle("full", n >= MAX_CHARS);
+  send.disabled = busy || locked || !q.value.trim();
+}
+q.addEventListener("input", onInput);
+q.addEventListener("keydown", (e) => {
+  if(e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229){
+    e.preventDefault();
+    if(!send.disabled) ask();
+  }
+});
+send.addEventListener("click", ask);
+
+function setBusy(v){
+  busy = v;
+  q.disabled = v || locked;
+  document.querySelectorAll(".chip").forEach(c => c.disabled = v || locked);
+  onInput();
+}
+const PLACEHOLDER = q.placeholder;
+let lockReason = "";
+function lock(msg, reason = "stop"){
+  locked = true; lockReason = reason;
+  q.value = ""; q.placeholder = msg;
+  setBusy(false);
+}
+function unlock(){
+  locked = false; lockReason = "";
+  q.placeholder = PLACEHOLDER;
+  setBusy(false);
+}
+
+// ===== 質問できない時間（警告の２回目から） =====
+let coolUntil = 0, coolTimer = 0;
+try{ coolUntil = +(localStorage.getItem("kumoHakaseCool") || 0); }catch(e){}
+function mmss(sec){ return zen(Math.floor(sec/60)) + "分" + zen(String(sec%60).padStart(2,"0")) + "秒"; }
+function cooldown(seconds){
+  coolUntil = Date.now() + seconds*1000;
+  try{ localStorage.setItem("kumoHakaseCool", String(coolUntil)); }catch(e){}
+  tickCool();
+}
+function tickCool(){
+  clearTimeout(coolTimer);
+  const rest = Math.ceil((coolUntil - Date.now())/1000);
+  if(rest > 0){
+    if(!locked || lockReason === "cool") lock("あと " + mmss(rest) + " は、質問できません。", "cool");
+    coolTimer = setTimeout(tickCool, 1000);
+  }else if(lockReason === "cool"){
+    unlock();
+  }
+}
+
+// ===== 警告（画面いっぱい） =====
+const WARN_TEXT = {
+  1: {title:"警告", wait:5,
+      msg:"この質問は、ルールに合わないため記録されました。先生があとで確認します。"},
+  2: {title:"警告　２回目", wait:8,
+      msg:"ルールに合わない質問は、これで２回目です。この質問も記録されました。先生があとで確認します。３分間、質問できません。"},
+  3: {title:"重大な警告", wait:12,
+      msg:"ルールに合わない質問が、くり返されています。この質問も記録されました。先生があとで確認します。１０分間、質問できません。"},
+};
+let warnTimer = 0;
+function showWarn(level){
+  const L = Math.min(Math.max(level|0, 1), 3), t = WARN_TEXT[L];
+  const w = $("warn"), card = $("warnCard"), btn = $("warnClose");
+  w.className = "warn l" + L;
+  $("warnTitle").textContent = t.title;
+  $("warnMsg").textContent = t.msg;
+  w.hidden = false;
+  card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+  alarm(L);
+  let rest = t.wait;
+  btn.disabled = true;
+  const tick = () => {
+    if(rest > 0){ btn.textContent = "とじる（" + zen(rest) + "）"; rest--; warnTimer = setTimeout(tick, 1000); }
+    else{ btn.textContent = "とじる"; btn.disabled = false; btn.focus(); }
+  };
+  clearTimeout(warnTimer); tick();
+}
+$("warnClose").addEventListener("click", () => { $("warn").hidden = true; q.focus(); });
+
+// 警告音（ピーポー。回数が上がるほど長く）
+let actx = null;
+function alarm(level){
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if(actx.state === "suspended") actx.resume();
+    const beeps = [0, 4, 8, 12][level], t0 = actx.currentTime + 0.05;
+    for(let i = 0; i < beeps; i++){
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "square";
+      o.frequency.value = i % 2 ? 660 : 880;
+      g.gain.setValueAtTime(0.0001, t0 + i*0.22);
+      g.gain.exponentialRampToValueAtTime(0.12, t0 + i*0.22 + 0.02);
+      g.gain.setValueAtTime(0.12, t0 + i*0.22 + 0.17);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + i*0.22 + 0.2);
+      o.connect(g).connect(actx.destination);
+      o.start(t0 + i*0.22); o.stop(t0 + i*0.22 + 0.21);
+    }
+  }catch(e){}
+}
+
+const ERR = {
+  limit_device: "この端末の、きょうの質問は おしまい。また明日聞いてね。",
+  limit_global: "きょうは みんなの質問が いっぱいになったよ。また明日聞いてね。",
+  too_long:     "質問が長すぎるよ。１２０字までにしてね。",
+  empty:        "質問を書いてから「聞く」をおしてね。",
+  busy:         "いま雲ハカセが いそがしいみたい。少し待ってから、もう一度聞いてね。",
+  upstream:     "うまく答えられなかったよ。少し待ってから、もう一度聞いてね。",
+  network:      "つながらなかったよ。インターネットにつながっているか確かめて、もう一度聞いてね。",
+  timeout:      "答えるのに時間がかかりすぎたよ。もう一度聞いてね。",
+  origin:       "このページからは質問できないみたい。先生に知らせてね。",
+  cooldown:     "いまは質問できない時間だよ。",
+  not_configured: "雲ハカセは いま準備中です。先生に知らせてね。",
+  other:        "うまくいかなかったよ。もう一度聞いてね。",
+};
+
+async function ask(){
+  const text = q.value.trim();
+  if(!text || busy || locked) return;
+  if(!API){ addRow("err", ERR.not_configured); return; }
+
+  addRow("me", text);
+  q.value = ""; setBusy(true);
+  const dots = document.createElement("span"); dots.className = "dots";
+  dots.innerHTML = "考え中<span>・</span><span>・</span><span>・</span>";
+  const wait = addRow("hakase", dots);
+
+  let res, data = {};
+  try{
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 30000);
+    res = await fetch(API + "/ask", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "X-Hakase-Device": deviceId()},
+      body: JSON.stringify({question: text, history: history.slice(-6)}),
+      signal: ctrl.signal,
+    });
+    clearTimeout(timer);
+    try{ data = await res.json(); }catch(e){ data = {}; }
+  }catch(e){
+    wait.row.remove();
+    addRow("err", e.name === "AbortError" ? ERR.timeout : ERR.network);
+    q.value = text; setBusy(false); q.focus();
+    return;
+  }
+
+  if(res.ok && typeof data.answer === "string"){
+    // 考え中のふきだしを、そのまま答えにかえる（位置を動かさない）
+    wait.bubble.textContent = data.answer;
+    log.scrollTop = log.scrollHeight;
+    history.push({role:"user", content:text}, {role:"assistant", content:data.answer});
+    if(Number.isFinite(data.remaining)){ left = Math.max(0, data.remaining); saveLeft(left); showLeft(); }
+    setBusy(false);
+    if(data.warn){
+      if(data.warn.lockSeconds > 0) cooldown(data.warn.lockSeconds);
+      showWarn(data.warn.level);
+    }
+    if(left <= 0){ addRow("err", ERR.limit_device); lock("きょうの質問は おしまい。また明日ね。"); }
+    else if(!data.warn) q.focus();
+    return;
+  }
+
+  wait.row.remove();
+  const code = data.error in ERR ? data.error : "other";
+  if(code === "cooldown" && data.seconds > 0){
+    addRow("err", ERR.cooldown + "あと " + mmss(data.seconds) + " まってね。");
+    cooldown(data.seconds);
+    return;
+  }
+  addRow("err", ERR[code]);
+  if(code === "limit_device"){ left = 0; saveLeft(0); showLeft(); lock("きょうの質問は おしまい。また明日ね。"); return; }
+  if(code === "limit_global"){ lock("きょうは おしまい。また明日ね。"); return; }
+  if(code === "origin" || code === "not_configured"){ lock("いまは質問できません。"); return; }
+  q.value = text; setBusy(false); q.focus();   // 書いた質問はもどしておく
+}
+
+// ===== みんなの質問 =====
+const blist = $("blist");
+function setTab(which){
+  $("tabAsk").classList.toggle("on", which === "ask");
+  $("tabBoard").classList.toggle("on", which === "board");
+  $("viewAsk").hidden = which !== "ask";
+  $("viewBoard").hidden = which !== "board";
+  if(which === "board") loadBoard();
+}
+$("tabAsk").addEventListener("click", () => setTab("ask"));
+$("tabBoard").addEventListener("click", () => setTab("board"));
+$("reload").addEventListener("click", () => loadBoard());
+
+function bmsg(t){ blist.innerHTML = ""; const p = document.createElement("p"); p.className = "bempty"; p.textContent = t; blist.appendChild(p); }
+function renderBoard(items){
+  blist.innerHTML = "";
+  if(!items.length){ bmsg("まだ質問がないよ。さいしょに聞いてみよう。"); return; }
+  for(const it of items){
+    const c = document.createElement("article"); c.className = "bcard";
+    const h = document.createElement("p"); h.className = "bq"; h.textContent = it.q;
+    // 同じ質問はまとめて人数を出す（2026-12-15 新井さんが比較で選んだ案Ａ）
+    if(it.n >= 2){ const b = document.createElement("span"); b.className = "badge"; b.textContent = zen(it.n) + "人が聞いた"; h.appendChild(b); }
+    const a = document.createElement("p"); a.className = "ba"; a.textContent = it.a;
+    c.append(h, a); blist.appendChild(c);
+  }
+  blist.scrollTop = 0;
+}
+let boardBusy = false;
+async function loadBoard(){
+  if(DEMO) return;
+  if(!API){ bmsg("雲ハカセは いま準備中です。"); return; }
+  if(boardBusy) return;
+  boardBusy = true; $("reload").disabled = true;
+  if(!blist.children.length) bmsg("読みこみ中…");
+  try{
+    const r = await fetch(API + "/board");
+    const d = await r.json();
+    if(!r.ok || !Array.isArray(d.items)) throw new Error("bad");
+    renderBoard(d.items);
+  }catch(e){
+    bmsg("読みこめなかったよ。少ししてから「新しくする」をおしてね。");
+  }
+  boardBusy = false; $("reload").disabled = false;
+}
+
+// ===== はじめ =====
+const DEMO = params.get("demo") || "";
+showLeft();
+onInput();
+if(DEMO === "board"){
+  // 見本：みんなの質問（通信しない）
+  const A1 = "空気が上にあがると膨張して温度が下がり、露点より低くなると水蒸気が水滴や氷の粒になるんだ。それが集まったのが雲だよ。";
+  const A2 = "飛行機のエンジンから出る水蒸気が、上空の冷たい空気で急に冷やされて、氷の粒になるんだ。だから細長い雲になるよ。";
+  const A3 = "雲の中の氷の粒が大きくなって落ちてくるとき、とちゅうでとければ雨、とけずに地面までとどけば雪になるんだ。";
+  greet();
+  setTab("board");
+  renderBoard([
+    {q:"雲はどうしてできるの？", a:A1, n:7},
+    {q:"飛行機雲はなぜできるの？", a:A2, n:3},
+    {q:"雨と雪はどうちがうの？", a:A3, n:1},
+  ]);
+}else if(/^warn[123]$/.test(DEMO)){
+  // 見本：警告。音は、画面のどこかをおしたら鳴る（ブラウザの決まり）
+  greet();
+  const L = +DEMO.slice(4);
+  showWarn(L);
+  document.addEventListener("pointerdown", () => alarm(L), {once:true});
+}else if(DEMO === "1"){
+  // 比較用の見本（通信しない）
+  greet();
+  addRow("me", "雲はどうして白いの？");
+  addRow("hakase", "雲の水滴や氷の粒は、太陽の光のいろいろな色を、どれも同じようにはね返すんだ。全部の色がまざると白に見えるから、雲は白いんだよ。では、雨の前の雲が黒っぽく見えるのはなぜだと思う？");
+  addRow("me", "ゲームのおすすめ教えて");
+  addRow("hakase", "それは雲ハカセにはわからないんだ。かわりに「雨つぶはどうして落ちてくるの？」なんて聞いてみてね。");
+}else{
+  greet();
+  if(!API){ addRow("err", ERR.not_configured); lock("いまは質問できません。"); }
+  else if(left <= 0){ addRow("err", ERR.limit_device); lock("きょうの質問は おしまい。また明日ね。"); }
+  else if(coolUntil > Date.now()) tickCool();
+}
+</script>
+</body>
+</html>
