@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知る（深）雲のでき方の、その先</title>
+<meta name="description" content="雲のでき方の発展。なぜ膨張すると温度が下がるのか、上昇気流はどういうときに起きるのか、雲はなぜ落ちてこないのか、など。">
+<meta property="og:title" content="知る（深）雲のでき方の、その先">
+<meta property="og:description" content="膨張すると冷えるわけ・上昇気流のでき方・雲が落ちてこないわけ。さわって確かめる発展のページ。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%238a5a33'/><circle cx='50' cy='44' r='11' fill='%2324293f'/><path d='M44 50h12l3 26H41z' fill='%2324293f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{ --ground:#f4ece0; --ink:#24293f; --ink-soft:#5f5a52; --yama:#e3b33c; --yama-d:#a77f17; --slot:#f6f1e8;
+  --vapor:#2f86d6; --vapor-l:#a6d2f5; --drop:#1f63c4; --dew:#d6333b; --air:#4a5578; --up:#d9572b; }
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; min-height:100%;}
+body{background:var(--ground); color:var(--ink); font-size:16px; line-height:1.7; word-break:auto-phrase;
+  font-family:'UD デジタル 教科書体 N-R','UD Digi Kyokasho N-R','Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif;}
+h1,h2,.q,.btn,.lab{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif;}
+.wrap{max-width:1280px; margin:0 auto; padding:8px 12px 16px; display:flex; flex-direction:column; gap:10px;}
+header{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+header h1{margin:0; font-size:21px; font-weight:900;}
+header .sub{font-size:14px; color:var(--ink-soft); font-weight:700;}
+header .sp{flex:1;}
+.btn{border:none; border-radius:12px; padding:8px 16px; font-size:15px; font-weight:900; cursor:pointer; white-space:nowrap; text-decoration:none; display:inline-block;
+  background:#e9e0d0; color:var(--ink); box-shadow:0 4px 0 #c6b89f; transition:transform .08s, box-shadow .08s;}
+.btn:active{transform:translateY(4px); box-shadow:0 0 0 #c6b89f;}
+.btn.main{background:var(--yama); box-shadow:0 4px 0 var(--yama-d);}
+main{display:grid; grid-template-columns:300px minmax(0,1fr); gap:12px; align-items:start;}
+.list{display:flex; flex-direction:column; gap:8px;}
+.q{border:none; text-align:left; font-size:15.5px; font-weight:700; line-height:1.45; padding:10px 12px; border-radius:14px; cursor:pointer; color:var(--ink);
+  background:#fff; box-shadow:0 4px 0 #e2d6c2; display:flex; gap:10px; align-items:flex-start; transition:transform .08s, box-shadow .08s;}
+.q:active{transform:translateY(4px); box-shadow:0 0 0 #e2d6c2;}
+.q .n{flex:none; width:26px; height:26px; border-radius:50%; background:#e3d8c5; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:14px;}
+.q.on{outline:3px solid var(--ink);}
+.panel{background:#fff; border-radius:18px; padding:14px 18px; display:flex; flex-direction:column; gap:10px; min-width:0;}
+.panel h2{margin:0; font-size:21px; font-weight:900; line-height:1.45;}
+.pts{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px;}
+.pts li{display:flex; gap:8px;}
+.pts li .m{flex:none; font-weight:900; font-family:'Zen Maru Gothic',sans-serif;}
+.pts li b{font-weight:900;}
+.note{background:#fdf3d8; border-radius:12px; padding:8px 12px;}
+.sim{background:var(--slot); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:8px;}
+.sim .lab{font-size:15px; font-weight:900;}
+.boxes{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+.boxes figure{margin:0; display:flex; flex-direction:column; gap:4px; align-items:center;}
+.boxes figcaption{font-size:14.5px; font-weight:700; text-align:center;}
+.boxes canvas{width:100%; height:auto; display:block; border-radius:10px; background:#fff;}
+.meter{width:100%; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700;}
+.meter .bar{flex:1; height:14px; border-radius:7px; background:#fff; overflow:hidden;}
+.meter .bar i{display:block; height:100%; background:var(--dew); border-radius:7px; width:50%;}
+.row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.row input[type=range]{flex:1; min-width:160px; height:32px; accent-color:var(--yama-d); cursor:pointer;}
+.row .v{font-weight:900; min-width:8.5em; font-family:'Zen Maru Gothic',sans-serif;}
+.fall{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:12px; align-items:center;}
+.fall svg{width:100%; height:auto; display:block; background:#fff; border-radius:10px;}
+.verdict{font-weight:900; font-size:16px; min-height:3.4em;}
+.w{white-space:nowrap;}
+@media(max-width:820px){ main{grid-template-columns:1fr;} .fall{grid-template-columns:1fr;} }
+@media(max-width:520px){ .boxes{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>知る（深）</h1><span class="sub">雲のでき方の、その先（教科書の先の話）</span>
+  <span class="sp"></span>
+  <a class="btn" href="../index.html#shiru">表紙にもどる</a>
+</header>
+<main>
+  <nav class="list" id="list"></nav>
+  <section class="panel" id="body"></section>
+</main>
+</div>
+<script>
+const Z=s=>String(s).replace(/[0-9]/g,d=>String.fromCharCode(d.charCodeAt(0)+0xFEE0)).replace(/\./g,'．');
+const TOPICS=[
+ {q:'なぜ膨張すると、温度が下がるの？', sim:'wall', pts:[
+  ['①','<b>温度は、粒子の動きのはげしさ。</b>空気のかたまりの中では、粒子がとび回って、まわりの空気（かべ）にぶつかってはね返っている。'],
+  ['②','かべが止まっているときは、同じ速さではね返る。<b>膨張するときは、かべが外へにげていく</b>ので、はね返った粒子はおそくなる。ボールを捕るときに手を引くと、勢いが消えるのと同じ。'],
+  ['③','<b>粒子がおそくなる＝温度が下がる。</b>下の２つの箱で、粒子の速さと温度をくらべよう。'],
+ ], after:[
+  ['④','<b>よくある勘ちがい：</b>「上空は寒いから、まわりに冷やされる」のではない。<b>自分が膨らんで、自分で冷える。</b>'],
+  ['⑤','<b>逆もある：</b>自転車の空気入れで空気を押し縮めると、つつがあたたかくなる。炭酸飲料のふたを開けると、口に白いけむりのようなものが出る（中の気体が急に膨張して冷え、水蒸気が水滴になる）。'],
+ ]},
+ {q:'どういうときに、上昇気流が起きるの？', pts:[
+  ['①','<b>あたためられて浮く：</b>地面にあたためられた空気は膨張して、同じ体積で比べるとまわりより軽くなるので、浮く。<span class="w">熱気球と同じ。</span>'],
+  ['②','<b>ぶつかって押し上げられる：</b>風が山の斜面にぶつかると、山にそって上がるしかない。'],
+  ['③','<b>前線で持ち上げられる：</b>あたたかい空気が、冷たい空気の上にはい上がる。または、冷たい空気がもぐりこんで、あたたかい空気を押し上げる。'],
+  ['④','<b>集まって上へにげる：</b>まわりから風が集まってくると（低気圧の中心）、行き場をなくした空気が上へ上がる。'],
+ ], after:[
+  ['⑤','<b>逆に、下降気流のところ（高気圧）</b>では、空気が下りながら縮んであたたまるので、雲ができにくく、晴れやすい。<span class="w">１つ目の話の⑤</span>とつながる。'],
+ ]},
+ {q:'雲は水滴なのに、なぜ落ちてこないの？', sim:'fall', pts:[
+  ['①','<b>雲の粒は、とても小さい。</b>直径およそ０．０１ｍｍ（髪の毛の太さの１０分の１くらい）。雨粒は１〜２ｍｍくらいで、直径が約１００倍、重さは約１００万倍ちがう。'],
+  ['②','小さい粒ほど、空気の抵抗が大きく効くので、<b>落ちる速さがとてもおそい。</b>雲の粒は、１秒に数ｍｍ〜１ｃｍほどしか落ちない。部屋の光の中で、ほこりがふわふわ浮いて見えるのと同じ。'],
+  ['③','雲の中には上昇気流がある。<b>落ちる速さより、空気が上がる速さのほうが速い</b>ので、粒は下がってこない。'],
+ ], after:[
+  ['④','雲の底が平らに見えることが多いのは、空気が露点に届く高さ（雲のできる高さ）がそろっているから。そこより下に出た粒は、かわいた空気の中で蒸発して、水蒸気にもどる。'],
+  ['⑤','粒どうしがぶつかって合体したり、氷の粒がまわりの水蒸気をとりこんで育ったりして、<b>大きく重くなる</b>。すると上昇気流で支えきれなくなって落ちてくる。<b>これが雨や雪。</b>'],
+ ]},
+ {q:'実験で、ペットボトルに線香のけむりを入れるのはなぜ？', pts:[
+  ['①','水滴は、空気中のちりやけむりの小さな粒を<b>芯</b>にしてできる。'],
+  ['②','芯がないと、露点より低くなっても、なかなか水滴にならない。'],
+  ['③','本物の雲も、ちり・海の塩・けむりの粒が芯になっている。'],
+ ]},
+ {q:'雲は白いのに、雨雲はなぜ黒っぽいの？', pts:[
+  ['①','雲の粒は、太陽の光を<b>どの色もまんべんなく</b>はね返すので、白く見える。'],
+  ['②','雨雲のように<b>厚い雲</b>は、光が下までとどかないので、下から見ると暗い灰色に見える。'],
+ ]},
+ {q:'飛行機雲は、どうしてできるの？', pts:[
+  ['①','エンジンから出る気体には、水蒸気が多くふくまれている。'],
+  ['②','それが上空の冷たい空気で急に冷やされて、<b>水滴や氷の粒</b>になる。飛行機が飛ぶ高さはとても冷たい（－４０℃くらい）ので、ほとんどは氷の粒。'],
+ ]},
+];
+const SEG = (typeof Intl!=='undefined' && Intl.Segmenter) ? new Intl.Segmenter('ja',{granularity:'word'}) : null;
+function phrases(t){
+  if(!SEG) return [t];
+  const out=[]; let open=false;
+  for(const {segment:w} of SEG.segment(t)){
+    const attach = out.length && !open && !/[、。！？]$/.test(out[out.length-1]) && (/^[ぁ-んゃゅょっー、。，．）」』・…！？：）〕]+$/.test(w)) && (out[out.length-1].length+w.length<=14);
+    if(attach) out[out.length-1]+=w;
+    else if(open){ out[out.length-1]+=w; open=false; }
+    else out.push(w);
+    if(/[（「『〔(]$/.test(w)) open=true;
+  }
+  // 短いかっこ書き「（ふくらむ）」は、前のことばと同じ行に置く
+  const res=[];
+  for(let i=0;i<out.length;i++){
+    if(/^（/.test(out[i])){
+      let j=i, grp=out[i];
+      while(!/）/.test(grp) && j+1<out.length){ j++; grp+=out[j]; }
+      if(grp.length<=13){ if(res.length) res[res.length-1]+=grp; else res.push(grp); i=j; continue; }
+    }
+    // ひとまとまりの語（はい上がる・おし縮める・氷の粒）を分けない
+    if(res.length && /(はい|おし|はね)$/.test(res[res.length-1]) && /^(上が|縮め|返)/.test(out[i])){   // 「はい」「おし」は前の文節からはずして、うしろとつなぐ（「空気のかたまりが｜おし縮められる」で折り返せるように）
+      const last=res[res.length-1], head=last.slice(0,-2);
+      if(head){ res[res.length-1]=head; res.push(last.slice(-2)+out[i]); } else res[res.length-1]+=out[i];
+      continue; }
+    if(res.length && /氷の$/.test(res[res.length-1]) && /^粒/.test(out[i])){ res[res.length-1]+=out[i]; continue; }
+    res.push(out[i]);
+  }
+  // 文のおわりの短い文節（「流れ。」「目安。」）だけが次の行に落ちないよう、１つ前とつなぐ
+  if(res.length>=2 && res[res.length-1].replace(/[、。！？）」\s]/g,'').length<=3) res.splice(-2,2,res[res.length-2]+res[res.length-1]);
+  return res;
+}
+function phrasify(root){   // ことばのとちゅうで行がかわらないように（本体の index.html と同じ考え方）
+  if(!root) return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+  const nodes=[]; while(walker.nextNode()){ const n=walker.currentNode; if(n.parentNode.closest('.w,svg,.n,.m')) continue; if(n.nodeValue.trim()) nodes.push(n); }
+  nodes.forEach(n=>{ const f=document.createDocumentFragment();
+    phrases(n.nodeValue).forEach(p=>{ if(/^\s+$/.test(p)){ f.appendChild(document.createTextNode(p)); return; } const sp=document.createElement('span'); sp.className='w'; sp.textContent=p; if(f.lastChild&&f.lastChild.className==='w') f.appendChild(document.createElement('wbr')); f.appendChild(sp); });   // 文節の切れ目で折り返せるように
+    n.parentNode.replaceChild(f,n); });
+}
+let cur=0, raf=null;
+function ptsHtml(a){ return '<ul class="pts">'+a.map(([m,t])=>`<li><span class="m">${m}</span><span>${t}</span></li>`).join('')+'</ul>'; }
+function renderList(){
+  const l=document.getElementById('list'); l.innerHTML='';
+  TOPICS.forEach((t,i)=>{ const b=document.createElement('button'); b.className='q'+(i===cur?' on':''); b.innerHTML=`<span class="n">${Z(i+1)}</span><span>${t.q}</span>`; b.onclick=()=>show(i); l.appendChild(b); });
+  phrasify(l);
+}
+function show(i){
+  cur=i; renderList(); if(raf){cancelAnimationFrame(raf); raf=null;}
+  const t=TOPICS[i], b=document.getElementById('body');
+  let h=`<h2>${t.q}</h2>`+ptsHtml(t.pts);
+  if(t.sim==='wall') h+=`<div class="sim"><div class="lab">かべを止めたときと、外へ広げたときをくらべる</div>
+    <div class="boxes"><figure><canvas id="cvA" width="320" height="200"></canvas><figcaption>かべを止めたまま</figcaption><div class="meter">温度<span class="bar"><i id="mA"></i></span></div></figure>
+    <figure><canvas id="cvB" width="320" height="200"></canvas><figcaption>かべを外へ広げる（膨張）</figcaption><div class="meter">温度<span class="bar"><i id="mB"></i></span></div></figure></div>
+    <div class="row"><button class="btn main" onclick="wallStart()">もう一度</button><span style="font-size:14px;color:var(--ink-soft)">右の箱は、右のかべがゆっくり外へ動く。粒子の速さは、かべに当たるたびに少しずつおそくなる。</span></div></div>`;
+  if(t.sim==='fall') h+=`<div class="sim"><div class="lab">粒の大きさを変えて、落ちる速さと上昇気流をくらべる</div>
+    <div class="row"><span>粒の直径</span><input type="range" id="fd" min="0" max="8" step="1" value="0" oninput="fallDraw()"><span class="v" id="fv"></span></div>
+    <div class="fall"><svg id="fs" viewBox="0 0 300 260"></svg><div><div class="verdict" id="fvd"></div><div style="font-size:14px;color:var(--ink-soft)">上昇気流は、積雲の中のめやす（１秒に約１ｍ）。落ちる速さは、止まった空気の中で落ちるときの速さのめやす。</div></div></div></div>`;
+  if(t.after) h+=ptsHtml(t.after);
+  b.innerHTML=h; phrasify(b);
+  if(t.sim==='wall') wallStart();
+  if(t.sim==='fall') fallDraw();
+}
+
+/* ── 膨張して冷える：かべに当たってはね返る粒子 ──
+   右のかべが速さ u で遠ざかると、はね返ったあとの速さは vx → 2u − vx（かべから見ると同じ速さではね返る）。
+   だから当たるたびに 2u ずつおそくなる。止まったかべなら速さは変わらない。 */
+let P=null;
+function wallStart(){
+  if(raf) cancelAnimationFrame(raf);
+  const mk=()=>{ const a=[]; let s=7; const rnd=()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; };
+    for(let i=0;i<26;i++){ const ang=rnd()*Math.PI*2, sp=2.2; a.push({x:20+rnd()*120,y:20+rnd()*160,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp}); } return a; };
+  P={A:{ps:mk(),R:160}, B:{ps:mk(),R:160}, t:0, ke0:null};
+  P.ke0=ke(P.A.ps);
+  step();
+}
+function ke(ps){ return ps.reduce((s,p)=>s+p.vx*p.vx+p.vy*p.vy,0)/ps.length; }
+function move(S,u){
+  S.R=Math.min(306,S.R+u);
+  S.ps.forEach(p=>{ p.x+=p.vx; p.y+=p.vy;
+    if(p.x<10){p.x=10; p.vx=Math.abs(p.vx);}
+    if(p.x>S.R-4){ p.x=S.R-4; if(p.vx>0) p.vx=2*u-p.vx; }
+    if(p.y<10){p.y=10; p.vy=Math.abs(p.vy);} if(p.y>190){p.y=190; p.vy=-Math.abs(p.vy);} });
+}
+function drawBox(id,S){
+  const c=document.getElementById(id); if(!c) return false; const g=c.getContext('2d');
+  g.clearRect(0,0,320,200);
+  g.fillStyle='#eef6fd'; g.fillRect(6,6,S.R-6,188);
+  g.fillStyle='#24293f'; g.fillRect(2,6,4,188); g.fillRect(S.R,6,6,188); g.fillRect(2,2,S.R+4,4); g.fillRect(2,194,S.R+4,4);
+  g.fillStyle='#4a5578'; S.ps.forEach(p=>{ g.beginPath(); g.arc(p.x,p.y,4,0,Math.PI*2); g.fill();
+    const sp=Math.hypot(p.vx,p.vy); g.strokeStyle='rgba(74,85,120,.45)'; g.lineWidth=2; g.beginPath(); g.moveTo(p.x,p.y); g.lineTo(p.x-p.vx*3,p.y-p.vy*3); g.stroke(); });
+  return true;
+}
+function step(){
+  P.t++;
+  move(P.A,0); move(P.B, P.B.R<300 ? 0.45 : 0);
+  if(!drawBox('cvA',P.A)||!drawBox('cvB',P.B)) return;
+  const r=x=>Math.max(4,Math.min(100,50*x/P.ke0));
+  document.getElementById('mA').style.width=r(ke(P.A.ps))+'%';
+  document.getElementById('mB').style.width=r(ke(P.B.ps))+'%';
+  raf=requestAnimationFrame(step);
+}
+
+/* ── 雲の粒の落ちる速さ（止まった空気の中での終わりの速さ）──
+   0.1mm より小さい粒はストークスの式（20℃の空気）、0.1mm 以上は Gunn & Kinzer (1949) の測定値。単位 m/秒 */
+const FALL=[[0.01,0.003],[0.02,0.012],[0.05,0.076],[0.1,0.27],[0.2,0.72],[0.3,1.17],[0.5,2.06],[1,4.03],[2,6.49]];
+const UP=1.0;
+function spd(v){ return v<1 ? Z((v*100).toFixed(v<0.1?1:0))+'ｃｍ' : Z(v.toFixed(1))+'ｍ'; }
+function fallDraw(){
+  const i=+document.getElementById('fd').value, [d,v]=FALL[i];
+  document.getElementById('fv').textContent='直径 '+Z(d)+'ｍｍ';
+  const s=document.getElementById('fs'); const NS='http://www.w3.org/2000/svg';
+  const E=(t,a,tx)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); if(tx!==undefined) e.textContent=tx; s.appendChild(e); return e; };
+  s.innerHTML='';
+  const K=34, cy=130;   // １ｍ/秒＝34px
+  const arrow=(x,len,dir,col)=>{ const y2=cy+dir*Math.max(3,len); E('line',{x1:x,y1:cy,x2:x,y2:y2-dir*8,stroke:col,'stroke-width':8,'stroke-linecap':'round'}); E('polygon',{points:`${x},${y2} ${x-11},${y2-dir*14} ${x+11},${y2-dir*14}`,fill:col}); };
+  E('circle',{cx:150,cy,r:Math.max(3,Math.min(16,3+Math.log10(d/0.01)*5.6)),fill:'#1f63c4'});
+  arrow(80,UP*K,-1,'#d9572b'); arrow(220,Math.min(120,v*K),1,'#1f63c4');
+  E('text',{x:80,y:22,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#24293f'},'上昇気流');
+  E('text',{x:80,y:40,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#b8401a'},'１秒に'+spd(UP));
+  E('text',{x:220,y:22,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#24293f'},'落ちる速さ');
+  E('text',{x:220,y:40,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#1f63c4'},'１秒に'+spd(v));
+  if(v*K>120) E('text',{x:220,y:256,'text-anchor':'middle','font-size':12.5,fill:'#5f5a52'},'（矢印は とちゅうまで）');
+  const up=v<UP;
+  document.getElementById('fvd').innerHTML = up
+    ? '上昇気流のほうが速い。<br>粒は落ちてこない（雲のまま）。'
+    : '落ちる速さのほうが速い。<br>上昇気流で支えきれず、落ちてくる（雨）。';
+  phrasify(document.getElementById('fvd'));
+  document.getElementById('fvd').style.color = up ? '#24293f' : '#1f63c4';
+}
+phrasify(document.querySelector('header')); renderList(); show(0);
+</script>
+</body>
+</html>

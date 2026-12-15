@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>雲のでき方 ならべて・うめて｜中２理科・天気とその変化</title>
+<title>雲のでき方</title>
 <meta name="description" content="空気のかたまりが上昇してから雲ができるまでの流れ（上昇→膨張→温度が下がる→露点→水滴→雲）を、カードのならべかえと穴うめで何度もくり返して身につける。教科書 p.196〜199「雲のでき方」。">
 <meta property="og:title" content="雲のでき方 ならべて・うめて｜上昇から雲ができるまでをくり返す">
 <meta property="og:description" content="山の斜面・あたためられた地面・前線。きっかけが変わっても、雲ができる流れは同じ。カードをならべる・ことばをうめる、を何度でも。">
@@ -45,6 +45,8 @@ header .sp{flex:1}
 .tab.on{background:var(--yama); box-shadow:0 4px 0 var(--yama-d); outline:3px solid var(--ink);}
 .streak{font-size:15px; font-weight:700; white-space:nowrap; background:#fff; border-radius:12px; padding:5px 12px;}
 .streak b{font-size:20px; font-weight:900;}
+.streak #best{display:inline-block; min-width:8.6em;}   /* 「（さいこう １２）」が出ても幅が変わらない（見出しの行が折り返して下が動くのを防ぐ） */
+@media(max-width:1260px){ header h1{font-size:18px;} }
 
 .btn{
   border:none; border-radius:12px; padding:9px 18px; font-size:16px; font-weight:900; cursor:pointer; white-space:nowrap;
@@ -114,7 +116,7 @@ main{flex:1; display:grid; grid-template-columns:clamp(330px, min(calc((var(--vh
 @media(max-width:1000px){ .figcap{min-height:5em;} }   /* 正解のあとの図の下の文（３〜４行）が入る高さをはじめからとる */
 @media(max-width:1260px){ .say{height:calc(4*1.55em + 16px);} .scene{white-space:normal; line-height:1.45; min-height:2.9em;} }   /* 図を大きくして右がせまくなる分、説明は４行・見出しは２行分とる */
 @media(max-width:700px){ .say{height:calc(4*1.55em + 16px);} }
-@media(max-width:1200px){ .tabs{gap:6px;} .tab{padding:7px 11px; font-size:15px;} }   /* タブが３つになっても見出しの行がふえないように */   /* 文のおわりで改行するので、幅がせまいと行がふえる */
+@media(max-width:1260px){ .tabs{gap:6px;} .tab{padding:7px 11px; font-size:15px;} }   /* タブが３つになっても見出しの行がふえないように */   /* 文のおわりで改行するので、幅がせまいと行がふえる */
 @media(max-width:560px){ .say{height:calc(5*1.55em + 16px);} .scene{line-height:1.45; min-height:2.9em;} }   /* 「ウ」だけ２行になっても下の欄が動かないよう、見出しは２行分とる */
 /* タイムアタック */
 .htime{align-self:flex-start; justify-self:start; display:flex; align-items:baseline; gap:6px; background:#f6f1e8; border-radius:12px; padding:4px 14px; white-space:nowrap;}
@@ -153,6 +155,54 @@ main{flex:1; display:grid; grid-template-columns:clamp(330px, min(calc((var(--vh
 
 .screen{display:none;} .screen.on{display:flex;}
 
+/* たしかめる（高さのつまみ） */
+.tboard{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px; align-items:start;}
+.tgauge{display:flex; flex-direction:column; gap:4px; background:var(--slot); border-radius:12px; padding:6px 8px;}
+.tgauge svg{width:100%; height:auto; display:block;}
+.legend{display:flex; flex-wrap:wrap; gap:4px 12px; font-size:13.5px; color:var(--ink-soft); justify-content:center;}
+.legend i{display:inline-block; width:14px; height:14px; border-radius:50%; vertical-align:-2px; margin-right:4px;}
+.lg-v{background:var(--vapor-l); box-shadow:inset 0 0 0 2px var(--vapor);} .lg-d{background:var(--drop);} .lg-r{background:#fff; box-shadow:inset 0 0 0 1.5px #a89a83;}
+.tslide{display:flex; align-items:center; gap:10px; background:var(--slot); border-radius:12px; padding:6px 14px;}
+.tslide span{font-size:15px; font-weight:700; white-space:nowrap;}
+.tslide input{flex:1; min-width:0; height:32px; accent-color:var(--yama-d); cursor:pointer;}
+@media(max-width:1000px){ .tboard{grid-template-columns:1fr;} .tgauge{max-width:380px; width:100%; margin:0 auto;} }
+
+/* 表紙 */
+.cover{display:none; flex:1; flex-direction:column; gap:12px;}
+body.cov .cover{display:flex;} body.cov main{display:none;}
+body.cov .streak{visibility:hidden;}
+.cover .clead{margin:0; font-size:17px; font-weight:700;}
+.ccard{border:none; text-align:left; font:inherit; color:var(--ink); cursor:pointer; background:#fff; border-radius:18px; padding:14px 18px; display:flex; flex-direction:column; gap:8px; box-shadow:0 4px 0 #e2d6c2; transition:transform .08s, box-shadow .08s;}
+.ccard:active{transform:translateY(4px); box-shadow:0 0 0 #e2d6c2;}
+.ccard h2{margin:0; font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif; font-size:22px; font-weight:900;}
+.ccard p{margin:0; font-size:16px; line-height:1.6; flex:1;}
+.ccard .go{align-self:flex-start; pointer-events:none;}
+/* 表紙：知る（赤っぽい）・確かめる（青っぽい）の２つの入口と、その中の一覧 */
+.cpanel{display:none; flex:1; flex-direction:column; gap:14px;}
+.cpanel.on{display:flex;}
+a.ccard{text-decoration:none;}
+.ccard{position:relative;}
+.ccard .arr{position:absolute; right:16px; bottom:12px; font-size:18px; line-height:1; opacity:.75;}
+.cbig{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
+.ccard.big{min-height:270px; padding:30px 32px 44px; border-radius:24px; justify-content:center; gap:12px;}
+.ccard.big h2{font-size:52px;}
+.ccard.big p{flex:none; font-size:19px;}
+.ccard.shiru{background:#fdeae8; box-shadow:0 5px 0 #efbcb6;}   .ccard.shiru h2, .ctitle.shiru, .shiru .arr{color:#b3262e;}
+.ccard.tashika{background:#e5effb; box-shadow:0 5px 0 #b6cdea;}  .ccard.tashika h2, .ctitle.tashika, .tashika .arr{color:#1d5bb0;}
+.ccard.shiru:active{box-shadow:0 0 0 #efbcb6;} .ccard.tashika:active{box-shadow:0 0 0 #b6cdea;}
+.chead{display:flex; align-items:center; gap:14px;}
+.ctitle{margin:0; font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif; font-size:30px; font-weight:900;}
+.csub{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+.csub.c3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.ccard.item{flex-direction:row; align-items:center; padding:18px 44px 18px 20px; min-height:96px;}
+.ccard.item > div{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;}
+.ccard.item .arr{bottom:auto; top:50%; transform:translateY(-50%);}
+body.cov .tabs{display:none;}   /* 表紙では上のタブを出さない（せまい画面で、見えないタブの分の空きができないように） */
+@media(max-width:700px){ .csub, .csub.c3{grid-template-columns:minmax(0,1fr);} }
+@media(min-width:701px) and (max-width:900px){ .csub.c3{grid-template-columns:repeat(2,minmax(0,1fr));} }   /* ３まい横はせまくて字があふれるので２列に */
+@media(max-width:420px){ .tabs{flex-wrap:wrap;} }   /* いちばんせまい画面では、タブを２段にして画面の外に出さない */
+@media(max-width:560px){ .cbig{grid-template-columns:minmax(0,1fr);} .ccard.big{min-height:150px;} .ccard.big h2{font-size:36px;} }
+
 .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 18px; border-radius:14px; font-weight:700; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20;}
 .toast.show{opacity:1;}
 
@@ -164,21 +214,59 @@ main{flex:1; display:grid; grid-template-columns:clamp(330px, min(calc((var(--vh
   .qrow{flex-direction:column; align-items:flex-start;}   /* 見出しの横にレベルを置くと「ウ」だけ折り返して欄が動くので、１列では縦にならべる */
   .pool{grid-template-columns:1fr;}
 }
+/* 見出しの行（幅がせまいとき）：前にある .tab などの指定に勝つよう、いちばん後ろに置く */
+@media(max-width:1100px){ header{gap:8px;} header h1{font-size:16px;} .tabs{gap:5px;} .tab{padding:6px 8px; font-size:14px;} .streak{font-size:13px; padding:4px 9px;} .streak b{font-size:17px;} .btn.small{padding:5px 9px; font-size:13.5px;} }
+.chero{position:relative; background:#7ec3ee; border-radius:22px; overflow:hidden; height:190px; display:flex; align-items:center; padding:0 34px;}
+.chero .art{position:absolute; inset:0; width:100%; height:100%;}
+.chero .htxt{position:relative;}
+.chero h2{margin:0 0 6px; font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif; font-size:46px; font-weight:900; color:var(--ink);}
+.chero p{margin:0; font-size:18px; font-weight:700; color:var(--ink);}
+@media(max-width:560px){ .chero{height:184px; padding:16px 20px 0; align-items:flex-start;} .chero .art{top:auto; height:56%;} .chero h2{font-size:34px;} .chero p{font-size:15px;} }   /* せまい画面は、題名を上・雲を下に分けて重ねない */
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>雲のでき方 ならべて・うめて</h1>
+  <h1>雲のでき方</h1>
   <div class="tabs">
+    <button class="tab" id="tab-taka" onclick="setMode('taka')">動かしてみる</button>
     <button class="tab on" id="tab-narabe" onclick="setMode('narabe')">ならべる</button>
     <button class="tab" id="tab-ume" onclick="setMode('ume')">うめる</button>
     <button class="tab" id="tab-hay" onclick="setMode('hay')">タイムアタック</button>
   </div>
   <span class="sp"></span>
   <span class="streak">つづけて正解 <b id="streak">０</b> 回<span id="best"></span></span>
+  <button class="btn sub small" id="coverBtn" onclick="showCover()">表紙</button>
   <button class="btn sub small" id="soundBtn" onclick="toggleSound()">音 あり</button>
 </header>
+
+<section class="cover" id="cover">
+  <!-- 表紙：まず「知る」か「確かめる」かを選ぶ -->
+  <div class="cpanel on" id="cv-top">
+    <div class="chero"><svg class="art" viewBox="0 0 1000 190" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(800 122) scale(1.25)"><clipPath id="cc0"><path d="M-70 22 a26 26 0 0 1 8 -50 a34 34 0 0 1 62 -12 a30 30 0 0 1 52 18 a24 24 0 0 1 18 44 z"/></clipPath><path d="M-70 22 a26 26 0 0 1 8 -50 a34 34 0 0 1 62 -12 a30 30 0 0 1 52 18 a24 24 0 0 1 18 44 z" fill="#ffffff"/><rect x="-80" y="4" width="170" height="30" fill="#d9e8f5" clip-path="url(#cc0)"/></g><g transform="translate(610 95) scale(0.7)"><clipPath id="cc1"><path d="M-70 22 a26 26 0 0 1 8 -50 a34 34 0 0 1 62 -12 a30 30 0 0 1 52 18 a24 24 0 0 1 18 44 z"/></clipPath><path d="M-70 22 a26 26 0 0 1 8 -50 a34 34 0 0 1 62 -12 a30 30 0 0 1 52 18 a24 24 0 0 1 18 44 z" fill="#ffffff"/><rect x="-80" y="4" width="170" height="30" fill="#d9e8f5" clip-path="url(#cc1)"/></g><g transform="translate(940 70) scale(0.55)"><clipPath id="cc2"><path d="M-70 22 a26 26 0 0 1 8 -50 a34 34 0 0 1 62 -12 a30 30 0 0 1 52 18 a24 24 0 0 1 18 44 z"/></clipPath><path d="M-70 22 a26 26 0 0 1 8 -50 a34 34 0 0 1 62 -12 a30 30 0 0 1 52 18 a24 24 0 0 1 18 44 z" fill="#ffffff"/><rect x="-80" y="4" width="170" height="30" fill="#d9e8f5" clip-path="url(#cc2)"/></g></svg><div class="htxt"><h2>雲のでき方</h2><p>空気のかたまりが、雲になるまで。</p></div></div>
+    <div class="cbig">
+      <button class="ccard big shiru" id="c-shiru" onclick="openSub('shiru')"><h2>知る</h2><p>もう少し、頭に情報を入れたい人はこちら。</p><span class="arr" aria-hidden="true">▶</span></button>
+      <button class="ccard big tashika" id="c-tashika" onclick="openSub('tashika')"><h2>確かめる</h2><p>ある程度わかった気がしたら、確かめるテストをする。</p><span class="arr" aria-hidden="true">▶</span></button>
+    </div>
+  </div>
+  <div class="cpanel" id="cv-shiru">
+    <div class="chead"><button class="btn sub small" onclick="openSub('top')">◀ もどる</button><h2 class="ctitle shiru">知る</h2></div>
+    <div class="csub">
+      <a class="ccard item shiru" href="ugoku-zukai/index.html" id="c-zukai"><div><h2>動く図解</h2><p>雲ができるまでを、場面ごとに見る。</p></div><span class="arr" aria-hidden="true">▶</span></a>
+      <button class="ccard item shiru" id="c-taka" onclick="setMode('taka')"><div><h2>動かしてみる</h2><p>自分で動かして、しくみを理解する。</p></div><span class="arr" aria-hidden="true">▶</span></button>
+      <a class="ccard item shiru" href="fukaku/index.html" id="c-door"><div><h2>知る（深）</h2><p>もっと細かい、発展的な説明を知りたい人へ。</p></div><span class="arr" aria-hidden="true">▶</span></a>
+      <a class="ccard item shiru" href="hakase/index.html" id="c-hakase"><div><h2>雲ハカセ</h2><p>雲について、もっと知りたいことを聞いてみる。</p></div><span class="arr" aria-hidden="true">▶</span></a>
+    </div>
+  </div>
+  <div class="cpanel" id="cv-tashika">
+    <div class="chead"><button class="btn sub small" onclick="openSub('top')">◀ もどる</button><h2 class="ctitle tashika">確かめる</h2></div>
+    <div class="csub c3">
+      <button class="ccard item tashika" id="c-narabe" onclick="setMode('narabe')"><div><h2>ならべる</h2><p>順番を覚える。</p></div><span class="arr" aria-hidden="true">▶</span></button>
+      <button class="ccard item tashika" id="c-ume" onclick="setMode('ume')"><div><h2>うめる</h2><p>流れを確かめる。</p></div><span class="arr" aria-hidden="true">▶</span></button>
+      <button class="ccard item tashika" id="c-hay" onclick="setMode('hay')"><div><h2>タイムアタック</h2><p>４つの言葉を、順番にすばやくおす。</p></div><span class="arr" aria-hidden="true">▶</span></button>
+    </div>
+  </div>
+</section>
 
 <main>
   <section class="panel figbox">
@@ -187,6 +275,32 @@ main{flex:1; display:grid; grid-template-columns:clamp(330px, min(calc((var(--vh
   </section>
 
   <section class="panel work">
+    <!-- たしかめる -->
+    <div class="screen" id="s-taka" style="flex-direction:column; gap:10px;">
+      <div class="qrow">
+        <div style="flex:1; min-width:240px;">
+          <div class="qhead">上昇のきっかけ</div>
+          <div class="scene" id="t-scene"></div>
+        </div>
+        <div class="lv">きっかけ
+          <button id="tsc-0" onclick="setTScene(0)">ア</button>
+          <button id="tsc-1" onclick="setTScene(1)">イ</button>
+          <button id="tsc-2" onclick="setTScene(2)">ウ</button>
+        </div>
+      </div>
+      <div class="tboard">
+        <div class="slots" id="t-steps"></div>
+        <div class="tgauge">
+          <svg id="t-gauge" viewBox="0 0 320 300" aria-label="温度計と、ふくむことのできる水蒸気の量"></svg>
+          <div class="legend"><span><i class="lg-v"></i>水蒸気</span><span><i class="lg-d"></i>水滴</span><span><i class="lg-r"></i>まだふくめる空き</span></div>
+        </div>
+      </div>
+      <div class="tslide"><span>地上</span><input type="range" id="t-h" min="0" max="500" step="1" value="0" oninput="setTH(+this.value)" aria-label="空気のかたまりの高さ"><span>上空</span></div>
+      <div class="actions">
+        <button class="btn sub" id="t-reset" onclick="setTScene(T.scene)">地上にもどす</button>
+      </div>
+    </div>
+
     <!-- ならべる -->
     <div class="screen on" id="s-narabe" style="flex-direction:column; gap:10px;">
       <div class="qrow">
@@ -290,7 +404,7 @@ const STEPS=[
   {t:'水滴や氷の粒が集まって、雲ができる', why:'こうしてできた水滴や氷の粒が集まった<span class="w">ものが<b>雲</b>。</span>'},
 ];
 const DECOYS=[
-  {t:'上空は気圧が高いので、空気のかたまりがおし縮められる', why:'上空ほど気圧は<b>低い</b>（上にある空気が少ない）。だから空気のかたまりは縮まずに<b>膨張</b>する。'},
+  {t:'上空は気圧が高いので、空気のかたまりが縮む', why:'上空ほど気圧は<b>低い</b>（上にある空気が少ない）。だから空気のかたまりは縮まずに<b>膨張</b>する。'},
   {t:'空気のかたまりが収縮して、温度が上がる', why:'上昇した空気のかたまりは<b>膨張</b>して、温度が<b>下がる</b>。収縮して温度が上がるのは逆の流れ。'},
   {t:'水滴が蒸発して、水蒸気になる', why:'雲ができるときは逆。温度が下がって、<b>水蒸気が水滴</b>になる。'},
   {t:'空気のかたまりの温度が上がり、水蒸気がふえる', why:'上昇すると温度は<b>下がる</b>。水蒸気の量が変わるのではなく、ふくみきれなくなった分が水滴になる。'},
@@ -324,8 +438,9 @@ function loadP(){ try{return JSON.parse(localStorage.getItem(APP_KEY+'_prog')||'
 function saveP(p){ try{localStorage.setItem(APP_KEY+'_prog',JSON.stringify(p));}catch(e){} }
 
 let mode='narabe';
-const streak={narabe:0, ume:0, hay:0};
+const streak={narabe:0, ume:0, hay:0, taka:0};
 function renderStreak(){
+  document.querySelector('.streak').style.visibility = mode==='taka' ? 'hidden' : '';   // たしかめるは正解・不正解がないので出さない（場所はとっておく＝見出しの行が動かない）
   document.getElementById('streak').textContent=Z(streak[mode]);
   const b=(loadP().best||{})[mode]||0;
   document.getElementById('best').textContent=b?'（さいこう '+Z(b)+'）':'';
@@ -338,10 +453,11 @@ function addStreak(ok){
 function setMode(m){
   ensureAudio(); sfx('click');
   if(anim){ cancelAnimationFrame(anim); anim=null; const e=animEnd; animEnd=null; if(e) e(); }   // 前のモードのアニメを止めて、おわりの状態にしておく
-  mode=m;
-  ['narabe','ume','hay'].forEach(k=>{ document.getElementById('tab-'+k).classList.toggle('on',m===k); document.getElementById('s-'+k).classList.toggle('on',m===k); });
+  mode=m; document.body.classList.remove('cov');
+  ['taka','narabe','ume','hay'].forEach(k=>{ document.getElementById('tab-'+k).classList.toggle('on',m===k); document.getElementById('s-'+k).classList.toggle('on',m===k); });
   const p=loadP(); p.mode=m; saveP(p);
-  const ST={narabe:N, ume:U, hay:H}[m];
+  const ST={taka:T, narabe:N, ume:U, hay:H}[m];
+  if(m==='taka'){ renderTaka(); renderStreak(); return; }
   if(m==='hay' && !H.done) drawFig(H.scene,HAY_S[H.k-1]||0,H.k>0,0);
   else if(ST.done) drawFig(ST.scene,5,true,5); else drawFig(ST.scene,0,false,0);   // 正解ずみなら雲までの絵のまま
   setCap(ST.done);
@@ -452,6 +568,84 @@ function playRise(scIdx,onStep,onEnd){
     if(s<5) anim=requestAnimationFrame(f); else { anim=null; animEnd=null; drawFig(scIdx,5,true,5); if(onEnd)onEnd(); }
   }
   anim=requestAnimationFrame(f);
+}
+
+/* ══ 表紙 ══ */
+function openSub(k){   // 表紙の中で「知る」「確かめる」の一覧を開く（top＝はじめの２つの入口）
+  ['top','shiru','tashika'].forEach(x=>document.getElementById('cv-'+x).classList.toggle('on',x===k));
+}
+function showCover(){
+  ensureAudio(); sfx('click');
+  openSub(mode==='taka'?'shiru':'tashika');   // いま使っていたものの一覧にもどる
+  if(anim){ cancelAnimationFrame(anim); anim=null; const e=animEnd; animEnd=null; if(e) e(); }
+  document.body.classList.add('cov');
+  ['taka','narabe','ume','hay'].forEach(k=>document.getElementById('tab-'+k).classList.remove('on'));
+}
+
+/* ══ たしかめる：高さのつまみ ══
+   高さ s（0〜5）は図の段と同じ。気温は 地上20℃ → 露点（s=3）で10℃ → 上空（s=5）で5℃。
+   水蒸気は 9.4ｇ（＝10℃の飽和水蒸気量。だから露点は10℃）。
+   飽和水蒸気量は 教科書 表１ p.190（飽和水蒸気量と露点のアプリと同じ値・同じ補い方） */
+const SAT_TABLE={0:4.8, 5:6.8, 10:9.4, 15:12.8, 20:17.3, 25:23.1, 30:30.4, 35:39.6};
+const tetens=t=>217*6.1078*Math.pow(10,7.5*t/(t+237.3))/(t+273.15);
+function satRaw(t){ t=Math.max(0,Math.min(35,t)); const lo=Math.min(30,Math.floor(t/5)*5), hi=lo+5, r=(t-lo)/5;
+  const k=(SAT_TABLE[lo]/tetens(lo))*(1-r)+(SAT_TABLE[hi]/tetens(hi))*r; return tetens(t)*k; }
+const T_VAP=9.4, T_DEW=10;
+const tempAt=s=> s<=3 ? 20-10*s/3 : 10-5*(s-3)/2;
+const T={scene:0, s:0, max:0, done:false};
+function setTScene(i){ sfx('click'); T.scene=i; T.s=0; T.max=0; document.getElementById('t-h').value=0; renderTaka(); }
+function setTH(v){ T.s=Math.max(0,Math.min(5,v/100)); T.max=Math.max(T.max,Math.round(T.s)); const r=document.getElementById('t-h'); if(+r.value!==v) r.value=v; renderTaka(); }   // 段は図の札と同じく四捨五入（札と光る行をそろえる）
+function renderTaka(){
+  const sc=T.scene, s=T.s;
+  [0,1,2].forEach(i=>document.getElementById('tsc-'+i).classList.toggle('on',i===sc));
+  const nm=document.getElementById('t-scene'); if(nm.dataset.sc!==String(sc)){ nm.dataset.sc=sc; nm.textContent=SCENES[sc].name; phrasify(nm); }
+  const cur=Math.min(5,Math.round(s));
+  const sl=document.getElementById('t-steps');
+  if(sl.dataset.key!==sc+'_'+T.max){   // 文が変わるときだけ作り直す（つまみを動かすたびに作り直さない）
+    sl.dataset.key=sc+'_'+T.max; sl.innerHTML='';
+    for(let i=0;i<=5;i++){
+      const d=document.createElement('div'); d.className='slot'+(i===0?' start':(i<=T.max?' filled':''));
+      d.innerHTML=`<span class="no">${'０１２３４５'[i]}</span><span class="tx">${i<=T.max?(i===0?SCENES[sc].start:STEPS[i-1].t):''}</span>`;
+      sl.appendChild(d);
+    }
+    phrasify(sl);
+  }
+  [...sl.children].forEach((d,i)=>d.classList.toggle('lit',i===cur));
+  T.done = s>=5-1e-4;
+  drawFig(sc,s,true,0); setCap(T.done);
+  drawGauge(tempAt(s));
+}
+function drawGauge(t){
+  const svg=document.getElementById('t-gauge'); svg.innerHTML='';
+  const F={'font-family':"'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif"};
+  const tx=(x,y,str,o)=>{ const e=el('text',Object.assign({x,y,'font-size':14,fill:'#24293f','font-weight':700},F,o||{}),svg); e.textContent=str; return e; };
+  const fmt1=v=>Z(v.toFixed(1)).replace('.','．');
+  /* 温度計（左）：０〜２０℃ */
+  const ty=v=>232-(v/20)*176;
+  tx(40,24,'温度',{'text-anchor':'middle'});
+  el('rect',{x:31,y:42,width:18,height:200,rx:9,fill:'#fff',stroke:'#7a6d58','stroke-width':1.6},svg);
+  el('rect',{x:36,y:ty(t),width:8,height:250-ty(t),fill:'#d6333b'},svg);
+  el('circle',{cx:40,cy:256,r:15,fill:'#d6333b'},svg);
+  [0,5,10,15,20].forEach(v=>{ el('line',{x1:49,x2:56,y1:ty(v),y2:ty(v),stroke:'#7a6d58','stroke-width':1.6},svg); tx(60,ty(v)+5,Z(v),{'font-size':13,'font-weight':500,fill:'#5f5a52'}); });
+  el('line',{x1:24,x2:56,y1:ty(T_DEW),y2:ty(T_DEW),stroke:'#24293f','stroke-width':2,'stroke-dasharray':'4 3'},svg);
+  tx(60,ty(T_DEW)+23,'露点',{fill:'#a3222a'});   // １０と５の目もりのあいだ
+  tx(40,294,Z(Math.round(t))+'℃',{'text-anchor':'middle','font-size':18,'font-weight':900});
+  /* ふくむことのできる水蒸気の量（右）：１こ＝１ｇ、３列 */
+  const sat=satRaw(t), vap=Math.min(T_VAP,sat), W=T_VAP;
+  tx(222,20,'ふくむことのできる',{'text-anchor':'middle','font-size':13});
+  tx(222,37,'水蒸気の量（１こ＝１ｇ）',{'text-anchor':'middle','font-size':13});
+  const P=27, R=11.5, X=[195,222,249], Y0=238;
+  el('rect',{x:177,y:Y0+P/2-(sat/3)*P,width:90,height:(sat/3)*P,rx:7,fill:'none',stroke:'#7a6d58','stroke-width':1.8},svg);
+  const n=Math.ceil(Math.max(sat,W)-1e-9);
+  for(let i=0;i<n;i++){
+    const fV=Math.max(0,Math.min(1,vap-i)), fW=Math.max(0,Math.min(1,W-i)), fD=fW-fV;
+    let kind=null; if(fD>0.001&&fD>=fV) kind='drop'; else if(fV>0.001) kind='vap'; else if(i<sat) kind='room';
+    if(!kind) continue;
+    const st= kind==='drop'?{fill:'#1f63c4'}: kind==='vap'?{fill:'#a6d2f5',stroke:'#2f86d6','stroke-width':2}:{fill:'#fff',stroke:'#a89a83','stroke-width':1.5};
+    el('circle',Object.assign({cx:X[i%3],cy:Y0-Math.floor(i/3)*P,r:R},st),svg);
+  }
+  tx(222,276,'飽和水蒸気量 '+fmt1(sat)+'ｇ',{'text-anchor':'middle','font-size':13.5});
+  tx(222,294, W>sat ? '水滴になった分 '+fmt1(W-sat)+'ｇ' : '水蒸気 '+fmt1(W)+'ｇ', {'text-anchor':'middle','font-size':13.5, fill: W>sat?'#1f63c4':'#24293f'});
 }
 
 /* ══ ならべる ══ */
@@ -607,18 +801,37 @@ function fixSentHeight(){
     U.scene=i; U.parts=sc.umeStart.concat(UME_REST); U.sel=null; U.res=null; U.done=false;
     const ks=U.parts.filter(x=>typeof x==='object').map(x=>x.k);
     [[new Set(),{}],[new Set(ks),{}],[new Set(ks),Object.fromEntries(ks.map(k=>[k,BL[k].opts.reduce((a,b)=>b.length>a.length?b:a)]))]].forEach(([bl,fl])=>{
-      U.blanks=bl; U.fill=fl; renderUme(); mx=Math.max(mx,s.getBoundingClientRect().height);
+      U.blanks=bl; U.fill=fl; renderUme(); mx=Math.max(mx,s.getBoundingClientRect().height/zoomNow());   // 拡大中は拡大前の大きさにもどしてから比べる（そのままだと欄が1.4〜1.8倍に伸びる）
     });
   });
   Object.assign(U,save); renderUme();
   s.style.minHeight=Math.ceil(mx)+'px';
 }
-/* 大きい画面（1366×768より広くて高い）では、画面全体を同じ比率で拡大する。余白だけが広がらないように */
-function fitZoom(){ const z=Math.min(innerWidth/1366, innerHeight/768, 1.8); const on=z>1.02, d=document.documentElement; d.style.zoom = on ? z.toFixed(3) : '';
-  d.style.setProperty('--vh', on ? (innerHeight/z).toFixed(1)+'px' : '100vh'); d.style.setProperty('--vw', on ? (innerWidth/z/100).toFixed(2)+'px' : '1vw'); }   /* 拡大中は vh・vw も拡大前の大きさで計算する */
-fitZoom();
-let sentT; window.addEventListener('resize',()=>{ fitZoom(); clearTimeout(sentT); sentT=setTimeout(fixSentHeight,150); });
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fixSentHeight);
+/* 大きい画面（1366×768より広くて高い）では、画面全体を同じ比率で拡大する。余白だけが広がらないように。
+   高さの低い画面（ノートPCの 1236×585 など）では、３つのモードのどれもが１画面に収まるところまで、全体を同じ比率で縮める（いちばん小さくて0.8倍）。
+   倍率は３つのモードで同じにする（モードを切りかえても大きさが変わらない） */
+function zoomNow(){ return parseFloat(document.documentElement.style.zoom)||1; }
+function applyZoom(z){ const on=z>1.02||z<0.998, d=document.documentElement; d.style.zoom = on ? z.toFixed(3) : '';
+  d.style.setProperty('--vh', on ? (innerHeight/z).toFixed(1)+'px' : '100vh'); d.style.setProperty('--vw', on ? (innerWidth/z/100).toFixed(2)+'px' : '1vw');   /* 拡大中は vh・vw も拡大前の大きさで計算する */
+  return on ? +z.toFixed(3) : 1; }
+function needH(){   // ３つのモードを順に出して、いちばん高いものの高さ（拡大前の大きさ）
+  const w=document.querySelector('.wrap'), m=document.querySelector('main'), scr=[...document.querySelectorAll('.screen')], cur=scr.find(s=>s.classList.contains('on'));
+  const cov=document.body.classList.contains('cov');
+  w.style.minHeight='0'; m.style.flex='none'; document.body.classList.remove('cov'); let mx=0;
+  scr.forEach(s=>{ scr.forEach(x=>x.classList.toggle('on',x===s)); if(s.id==='s-ume') fixSentHeight(); mx=Math.max(mx,w.offsetHeight); });
+  scr.forEach(x=>x.classList.toggle('on',x===cur));
+  document.body.classList.add('cov'); document.getElementById('cover').style.flex='none'; const pn=[...document.querySelectorAll('.cpanel')], pc=pn.find(x=>x.classList.contains('on')); pn.forEach(x=>{ pn.forEach(y=>y.classList.toggle('on',y===x)); mx=Math.max(mx,w.offsetHeight); }); pn.forEach(y=>y.classList.toggle('on',y===pc)); document.getElementById('cover').style.flex='';   // 表紙も１画面に収める
+  document.body.classList.toggle('cov',cov); w.style.minHeight=''; m.style.flex='';
+  return mx;
+}
+function fitZoom(){
+  const base=Math.min(innerWidth/1366, innerHeight/768, 1.8);
+  let z=applyZoom(base>1.02?base:1);
+  if(innerWidth/z<=1000) return;   // １列のときは、たてにスクロールしてよい
+  for(let i=0;i<5;i++){ const need=needH(), avail=innerHeight/z; if(need<=avail) break; const nz=Math.max(0.8, z*avail/need-0.004); if(nz>=z) break; z=applyZoom(nz); }
+}
+let sentT; window.addEventListener('resize',()=>{ clearTimeout(sentT); sentT=setTimeout(()=>{ fitZoom(); fixSentHeight(); },150); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ fitZoom(); fixSentHeight(); });
 function shuffleFixed(opts,k){ if(!optOrder[k]||optOrder[k].seed!==U.scene+'_'+U.lv+'_'+[...U.blanks].join()) optOrder[k]={seed:U.scene+'_'+U.lv+'_'+[...U.blanks].join(), o:shuffle(opts)}; return optOrder[k].o; }
 function chooseOpt(o){
   U.fill[U.sel]=o; if(U.res)delete U.res[U.sel];
@@ -678,7 +891,11 @@ function phrases(t){
       if(grp.length<=13){ if(res.length) res[res.length-1]+=grp; else res.push(grp); i=j; continue; }
     }
     // ひとまとまりの語（はい上がる・おし縮める・氷の粒）を分けない
-    if(res.length && (/(はい|おし)$/.test(res[res.length-1]) && /^(上が|縮め)/.test(out[i]) || /氷の$/.test(res[res.length-1]) && /^粒/.test(out[i]))){ res[res.length-1]+=out[i]; continue; }
+    if(res.length && /(はい|おし)$/.test(res[res.length-1]) && /^(上が|縮め)/.test(out[i])){   // 「はい」「おし」は前の文節からはずして、うしろとつなぐ（「空気のかたまりが｜おし縮められる」で折り返せるように）
+      const last=res[res.length-1], head=last.slice(0,-2);
+      if(head){ res[res.length-1]=head; res.push(last.slice(-2)+out[i]); } else res[res.length-1]+=out[i];
+      continue; }
+    if(res.length && /氷の$/.test(res[res.length-1]) && /^粒/.test(out[i])){ res[res.length-1]+=out[i]; continue; }
     res.push(out[i]);
   }
   // 文のおわりの短い文節（「流れ。」「目安。」）だけが次の行に落ちないよう、１つ前とつなぐ
@@ -761,7 +978,7 @@ function finishHay(){
   if(isBest){ p.htime=Math.round(ms); saveP(p); }
   addStreak(H.miss===0);
   sfx(isBest?'clear':'ok'); setCap(true); hayBest();
-  say('h-say','ok', '<b>'+hayFmt(ms)+'秒</b>'+(H.miss?'（まちがい '+Z(H.miss)+'回）':'')+(isBest?'　<b>ベスト更新！</b>':''));
+  say('h-say','ok', '<b>'+hayFmt(ms)+'秒</b>'+(H.miss?'<br>（まちがい '+Z(H.miss)+'回）':'')+(isBest?'　<b>ベスト更新！</b>':''));
 }
 
 /* ── はじめ ── */
@@ -769,9 +986,14 @@ function finishHay(){
   document.getElementById('soundBtn').textContent=soundOn?'音 あり':'音 なし';
   document.querySelectorAll('.lead').forEach(phrasify);
   const p=loadP(); N.lv=p.nlv||0; U.lv=p.ulv||0;
-  N.scene=-1; U.scene=-1;
+  N.scene=-1; U.scene=-1; T.scene=Math.floor(Math.random()*3);
   newNarabe(); newUme(); newHay();
-  setMode(['ume','hay'].includes(p.mode)?p.mode:'narabe');
+  renderTaka();
+  setMode(['taka','ume','hay'].includes(p.mode)?p.mode:'narabe');
+  document.body.classList.add('cov'); ['taka','narabe','ume','hay'].forEach(k=>document.getElementById('tab-'+k).classList.remove('on'));   // 開いたときは表紙から
+  document.querySelectorAll('.cover .chero p, .cover .ccard p, .cover .ccard h2').forEach(phrasify);
+  if(/^#(shiru|tashika)$/.test(location.hash)) openSub(location.hash.slice(1));   // 動く図解・知る（深）からもどったときは、その一覧を開く   // 表紙の文も、ことばのとちゅうで行がかわらないように
+  fitZoom(); fixSentHeight();
 })();
 </script>
 </body>
