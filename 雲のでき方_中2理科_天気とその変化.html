@@ -471,7 +471,14 @@ function setMode(m){
 
 /* ══ 図（空気のかたまりが上がっていく） ══ */
 const SVGNS='http://www.w3.org/2000/svg';
-const VDOTS=[[-.45,-.35],[.1,-.55],[.5,-.2],[-.15,.05],[.35,.35],[-.5,.3],[.05,.55]];
+const VDOTS=[[-.45,-.42],[0,-.56],[.45,-.42],[-.55,.03],[0,0],[.55,.03],[-.38,.48],[0,.58],[.38,.48]];   // 動く図解と同じ９こ
+const VDROP=[1,3,4,8,7,0];   // 水滴になる順（２こずつ。動く図解と同じ）
+const CDOTS=[[-48,0],[-22,-16],[6,-24],[30,-6],[52,8],[-30,12],[14,10],[-6,-4],[38,-22]];
+const CDROP=[0,2,3,5,7,8];   // 雲の中で水滴の粒（のこり３こは水蒸気）
+/* 器からあふれた水滴の数（右の器と同じ数え方）。かたまりの中は、その２倍が水滴になる（2026-12-16 新井さんの指示：水滴は６粒くらい） */
+function dropCells(t){ const sat=satRaw(t), vap=Math.min(T_VAP,sat), W=T_VAP; let n=0;
+  for(let i=0;i<Math.ceil(Math.max(sat,W)-1e-9);i++){ const fV=Math.max(0,Math.min(1,vap-i)), fW=Math.max(0,Math.min(1,W-i)), fD=fW-fV; if(fD>0.001&&fD>=fV) n++; } return n; }
+const nDropAt=s=>Math.min(6,2*dropCells(tempAt(s)));
 let anim=null;
 function el(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 function drawScene(g,sc){
@@ -529,15 +536,18 @@ function drawFig(scIdx,s,showPath,maxShown){
     const cg=el('g',{transform:`translate(${cx} ${cy}) scale(${k})`},g);
     const path='M-70 22 a26 26 0 0 1 8 -50 a34 34 0 0 1 62 -12 a30 30 0 0 1 52 18 a24 24 0 0 1 18 44 z';
     el('path',{d:path,fill:'#ffffff',stroke:'#4a6b88','stroke-width':3,'stroke-linejoin':'round'},cg);
-    [[-48,0],[-22,-16],[6,-24],[30,-6],[52,8],[-30,12],[14,10],[-6,-4],[38,-22]].forEach(d=>el('circle',{cx:d[0],cy:d[1],r:4.2,fill:'#1f63c4'},cg));
+    const nd=nDropAt(s);
+    CDOTS.forEach((d,i)=>{ const k=CDROP.indexOf(i);
+      if(k>=0&&k<nd) el('circle',{cx:d[0],cy:d[1],r:4.2,fill:'#1f63c4'},cg);
+      else el('circle',{cx:d[0],cy:d[1],r:4.4,fill:'#a6d2f5',stroke:'#2f86d6','stroke-width':1.6},cg); });
   }
   if(cloudness<1){
     const pg=el('g',{opacity:1-cloudness},g);
     el('circle',{cx:p.x,cy:p.y,r:p.r,fill:'#eef6fd',stroke:'#24293f','stroke-width':2.5,'stroke-dasharray':'6 5'},pg);
-    const wet=s>=3.5;
-    VDOTS.forEach(d=>{
-      const cx=p.x+d[0]*p.r*.85, cy=p.y+d[1]*p.r*.85;
-      if(wet) el('circle',{cx,cy,r:4.6,fill:'#1f63c4'},pg);
+    const nd=nDropAt(s);
+    VDOTS.forEach((d,i)=>{
+      const cx=p.x+d[0]*p.r*.85, cy=p.y+d[1]*p.r*.85, k=VDROP.indexOf(i);
+      if(k>=0&&k<nd) el('circle',{cx,cy,r:4.6,fill:'#1f63c4'},pg);
       else el('circle',{cx,cy,r:5.4,fill:'#a6d2f5',stroke:'#2f86d6','stroke-width':2},pg);
     });
   }
@@ -623,7 +633,6 @@ function drawGauge(t){
   const svg=document.getElementById('t-gauge'); svg.innerHTML='';
   const F={'font-family':"'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif"};
   const tx=(x,y,str,o)=>{ const e=el('text',Object.assign({x,y,'font-size':14,fill:'#24293f','font-weight':700},F,o||{}),svg); e.textContent=str; return e; };
-  const fmt1=v=>Z(v.toFixed(1)).replace('.','．');
   /* 温度計（左）：０〜２０℃ */
   const ty=v=>232-(v/20)*176;
   tx(40,24,'温度',{'text-anchor':'middle'});
@@ -634,10 +643,10 @@ function drawGauge(t){
   el('line',{x1:24,x2:56,y1:ty(T_DEW),y2:ty(T_DEW),stroke:'#24293f','stroke-width':2,'stroke-dasharray':'4 3'},svg);
   tx(60,ty(T_DEW)+23,'露点',{fill:'#a3222a'});   // １０と５の目もりのあいだ
   tx(40,294,Z(Math.round(t))+'℃',{'text-anchor':'middle','font-size':18,'font-weight':900});
-  /* ふくむことのできる水蒸気の量（右）：１こ＝１ｇ、３列 */
+  /* ふくむことのできる水蒸気の量（右）：１こ＝１ｇ、３列（ｇの数字は出さない 2026-12-16） */
   const sat=satRaw(t), vap=Math.min(T_VAP,sat), W=T_VAP;
   tx(222,20,'ふくむことのできる',{'text-anchor':'middle','font-size':13});
-  tx(222,37,'水蒸気の量（１こ＝１ｇ）',{'text-anchor':'middle','font-size':13});
+  tx(222,37,'水蒸気の量',{'text-anchor':'middle','font-size':13});
   const P=27, R=11.5, X=[195,222,249], Y0=238;
   el('rect',{x:177,y:Y0+P/2-(sat/3)*P,width:90,height:(sat/3)*P,rx:7,fill:'none',stroke:'#7a6d58','stroke-width':1.8},svg);
   const n=Math.ceil(Math.max(sat,W)-1e-9);
@@ -648,8 +657,7 @@ function drawGauge(t){
     const st= kind==='drop'?{fill:'#1f63c4'}: kind==='vap'?{fill:'#a6d2f5',stroke:'#2f86d6','stroke-width':2}:{fill:'#fff',stroke:'#a89a83','stroke-width':1.5};
     el('circle',Object.assign({cx:X[i%3],cy:Y0-Math.floor(i/3)*P,r:R},st),svg);
   }
-  tx(222,276,'飽和水蒸気量 '+fmt1(sat)+'ｇ',{'text-anchor':'middle','font-size':13.5});
-  tx(222,294, W>sat ? '水滴になった分 '+fmt1(W-sat)+'ｇ' : '水蒸気 '+fmt1(W)+'ｇ', {'text-anchor':'middle','font-size':13.5, fill: W>sat?'#1f63c4':'#24293f'});
+  tx(222,276,'飽和水蒸気量',{'text-anchor':'middle','font-size':13.5});
 }
 
 /* ══ ならべる ══ */
